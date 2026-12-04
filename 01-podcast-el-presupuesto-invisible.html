@@ -45,10 +45,10 @@ h2{font:700 1.5rem Georgia,serif;margin:2.5rem 0 .4rem}
 <main>
 <p class="lema">Pieza 1 · las voces</p>
 <h1>El presupuesto invisible</h1>
-<p>Cinco episodios de 12 a 15 minutos en los que personas reales cuentan qué decisiones cotidianas gastan parte de un presupuesto de carbono que se agota. Aquí el dato se vuelve voz. Pulsa un episodio y escucha su guion con la voz de tu navegador, o léelo en pantalla.</p>
-<p class="src">Versión de demostración: los testimonios son ejemplos redactados para el prototipo. Sustitúyelos por entrevistas reales, con consentimiento, antes de publicar el audio.</p>
+<p>Cinco episodios breves en los que testimonios de ejemplo cuentan qué decisiones cotidianas gastan parte de un presupuesto de carbono que se agota. Aquí el dato se vuelve voz. Pulsa un episodio y reproduce su audio de demostración, o lee el guion en pantalla.</p>
+<p class="src">Versión de demostración: el audio usa voz sintetizada y los testimonios son ejemplos redactados para el prototipo. Sustitúyelos por entrevistas reales, con consentimiento, antes de publicar la versión final.</p>
 <h2 id="kit">Kit sonoro</h2>
-<p>Música y sonido de producción originales, creados para este proyecto. Son el audio real del podcast; las voces se graban encima y se montan con un editor como Audacity.</p>
+<p>Música y sonido de producción originales, creados para este proyecto. Son la base sonora del podcast; la versión de demostración ya los integra en cada episodio y las voces definitivas se graban encima.</p>
 <div class="kit">
 <p><strong>Entrada</strong> (10 s). Arpegio y pad para abrir cada episodio.</p><audio controls preload="none" src="medios/audio/intro.mp3"></audio>
 <p><strong>Transición</strong> (3 s). Tic y dos notas para separar secciones.</p><audio controls preload="none" src="medios/audio/transicion.mp3"></audio>
@@ -56,7 +56,7 @@ h2{font:700 1.5rem Georgia,serif;margin:2.5rem 0 .4rem}
 <p><strong>Cierre</strong> (12 s). Resuelve la entrada y despide el episodio.</p><audio controls preload="none" src="medios/audio/outro.mp3"></audio>
 </div>
 <h2>Episodios</h2>
-<p class="src">Todavía no hay voz grabada. El guion se lee aquí con la voz de tu navegador como apoyo.</p>
+<p class="src">Audio de demostración con voz sintetizada. El guion completo está en pantalla.</p>
 <div id="eps"></div>
 <p class="src"><strong>Dato de referencia.</strong> Según el Global Carbon Budget 2026, el presupuesto de carbono restante para limitar el calentamiento a 1,5 °C es de unos 150 mil millones de toneladas de CO₂, menos de cuatro años de emisiones al ritmo actual (Global Carbon Project, 10 de noviembre de 2026). Contexto: emisiones fósiles proyectadas de 38,2 mil millones de toneladas en 2026, y emisiones totales de 43,3 mil millones.</p>
 </main>
@@ -68,36 +68,26 @@ var EPS=[
 {t:"Volar",h:"Cómo te desplazas a larga distancia",s:[["Narradora","Volar se decide pocas veces al año, y casi siempre sin comparar."],["Tomás, 25 años (ejemplo)","Viajaba en avión sin preguntarme si había otra opción. Ahora me lo pregunto antes de comprar el boleto, aunque a veces la respuesta sigue siendo volar."],["Narradora","Las emisiones de la aviación internacional no se cuentan en ningún país concreto, solo en el total mundial. Es un recordatorio de lo difícil que es repartir la responsabilidad."],["Narradora","Pregunta para ti: ¿qué viaje de este año podrías haber hecho de otra manera?"]]},
 {t:"Más allá de mi huella",h:"Acción colectiva",s:[["Narradora","Tu huella importa, pero no es toda la historia. El sistema energético que te rodea pesa mucho."],["Lucía, 25 años (ejemplo)","Dejé de pensar solo en lo que yo hago y empecé a preguntarme qué puedo pedir a mi universidad y a mi ciudad."],["Narradora","El informe señala que unas 40 economías han reducido sus emisiones fósiles de forma significativa mientras crecían. Es una señal de que reducir y crecer no se excluyen."],["Narradora","Ahora compruébalo tú: en el simulador mueves tus hábitos y ves cuánto pesan."]]}
 ];
-var box=document.getElementById('eps'),run=0;
-function stop(){run++;if(window.speechSynthesis)speechSynthesis.cancel();document.querySelectorAll('.seg.on').forEach(function(e){e.classList.remove('on')})}
-function play(i){
-  stop();var id=run,segs=document.querySelectorAll('#e'+i+' .seg');
-  if(!window.speechSynthesis){alert('Tu navegador no tiene voz de lectura. Lee el guion en pantalla.');return}
-  (function go(k){
-    if(id!==run||k>=segs.length)return;
-    segs.forEach(function(e){e.classList.remove('on')});segs[k].classList.add('on');
-    var u=new SpeechSynthesisUtterance(EPS[i].s[k][1]);u.lang='es-ES';u.rate=.95;
-    u.onend=function(){go(k+1)};speechSynthesis.speak(u)
-  })(0)
-}
+var box=document.getElementById('eps');
+function pauseAll(){document.querySelectorAll('audio').forEach(function(a){a.pause()})}
 EPS.forEach(function(e,i){
   var d=document.createElement('section');d.className='ep';d.id='ep'+(i+1);
-  d.innerHTML='<button aria-expanded="false" aria-controls="e'+i+'">Episodio '+(i+1)+': '+e.t+'<small>Hábito: '+e.h+' · 12 a 15 min en versión completa</small></button>'+
-  '<div class="body" id="e'+i+'"><div class="ctl"><button class="btn" data-p="'+i+'">Escuchar guion</button><button class="btn o" data-s="1">Detener</button></div>'+
+  d.innerHTML='<button aria-expanded="false" aria-controls="e'+i+'">Episodio '+(i+1)+': '+e.t+'<small>Hábito: '+e.h+' · audio de demostración</small></button>'+
+  '<div class="body" id="e'+i+'">'+
+  '<audio controls preload="metadata" src="medios/audio/episodio-'+(i+1)+'.mp3"></audio>'+
+  '<p class="src" style="margin:.1rem 0 .9rem">Voz sintetizada de demostración. <a href="medios/audio/episodio-'+(i+1)+'.mp3" download>Descargar MP3</a></p>'+
   e.s.map(function(s){return '<p class="seg"><b>'+s[0]+':</b> '+s[1]+'</p>'}).join('')+
   '<div class="next"><a class="btn o" href="02-video-un-dia-en-la-vida-de-tu-huella.html">Ver el video</a><a class="btn o" href="03-simulador-tu-huella-bajo-control.html">Probar el simulador</a></div></div>';
   box.appendChild(d)
 });
 box.addEventListener('click',function(ev){
   var b=ev.target.closest('button');if(!b)return;
-  if(b.dataset.p!==undefined){play(+b.dataset.p);return}
-  if(b.dataset.s){stop();return}
   toggle(b.parentNode)
 });
 function toggle(ep){
   var was=ep.classList.contains('open');
   document.querySelectorAll('.ep').forEach(function(e){e.classList.remove('open');e.querySelector('button').setAttribute('aria-expanded','false')});
-  stop();
+  pauseAll();
   if(!was){ep.classList.add('open');ep.querySelector('button').setAttribute('aria-expanded','true')}
 }
 var m=/^#ep([1-5])$/.exec(location.hash);

@@ -3,6 +3,18 @@
 Proyecto transmedia para la materia **Comunicación en Ciencia de Datos**.
 Autor: Harold · La Habana, 4/12/26
 
+> **Ver el producto en vivo:** https://harolric78-lab.github.io/Proyecto-Comunicativo-Transmedia-/
+>
+> Importante: los archivos `.html` no se reproducen en la vista de código de GitHub. Abre el sitio publicado para ver el video y escuchar el pódcast.
+
+### Enlaces directos (sitio publicado)
+
+- Mapa del mundo: https://harolric78-lab.github.io/Proyecto-Comunicativo-Transmedia-/
+- Pódcast: https://harolric78-lab.github.io/Proyecto-Comunicativo-Transmedia-/01-podcast-el-presupuesto-invisible.html
+- Video: https://harolric78-lab.github.io/Proyecto-Comunicativo-Transmedia-/02-video-un-dia-en-la-vida-de-tu-huella.html
+- Simulador: https://harolric78-lab.github.io/Proyecto-Comunicativo-Transmedia-/03-simulador-tu-huella-bajo-control.html
+- Video MP4 directo: https://harolric78-lab.github.io/Proyecto-Comunicativo-Transmedia-/medios/video/un-dia-en-la-vida-de-tu-huella-vertical.mp4
+
 ## Mundo narrativo
 
 > El carbono como contador invisible de la vida cotidiana: cada decisión gasta parte de un presupuesto que se agota.
@@ -25,8 +37,9 @@ Autor: Harold · La Habana, 4/12/26
 
 ### Contenido de la carpeta `medios`
 
-- `audio/intro.mp3` (10 s), `audio/transicion.mp3` (3 s), `audio/cama-sonora.mp3` (48 s, en bucle, atenuada 8 dB para ir bajo la voz) y `audio/outro.mp3` (12 s): música y sonido originales generados para el proyecto.
-- `video/un-dia-en-la-vida-de-tu-huella-vertical.mp4` (720×1280, Instagram y TikTok) y `video/un-dia-en-la-vida-de-tu-huella-horizontal.mp4` (1280×720, YouTube): 62 s, con subtítulos incorporados y banda sonora original.
+- `audio/episodio-1.mp3` … `audio/episodio-5.mp3`: episodios de demostración de ~70 s, con voz sintetizada montada sobre el kit sonoro.
+- `audio/intro.mp3` (10 s), `audio/transicion.mp3` (3 s), `audio/cama-sonora.mp3` (48 s, en bucle, atenuada para ir bajo la voz) y `audio/outro.mp3` (12 s): música y sonido originales generados para el proyecto.
+- `video/un-dia-en-la-vida-de-tu-huella-vertical.mp4` (720×1280, Instagram y TikTok): 62 s, con subtítulos incorporados y banda sonora original. La versión horizontal (1280×720) queda pendiente.
 
 ## Cómo se conectan
 
@@ -40,7 +53,7 @@ Los enlaces son relativos: **los tres archivos deben estar en la misma carpeta**
 
 ## Cómo usarlo
 
-No necesita instalación. Abre cualquier archivo en un navegador moderno. Para publicarlo en GitHub Pages, sube los tres archivos a la raíz y activa Pages en *Settings → Pages*.
+No necesita instalación. Abre `index.html` en un navegador moderno, o visita el sitio publicado. Para que el video y el pódcast se reproduzcan, la carpeta `medios` debe estar junto a los HTML. En GitHub, usa el enlace de Pages, no la vista de código del repositorio.
 
 ## Documentos
 
@@ -58,14 +71,13 @@ Son proyecciones preliminares con incertidumbre. Un promedio per cápita oculta 
 
 ## Límites del prototipo
 
-- **El podcast todavía no tiene voz.** Hay kit sonoro (entrada, transición, cama y cierre) y guion base, pero hay que grabar los cinco episodios y montarlos, por ejemplo con Audacity.
+- **El pódcast tiene audio de demostración con voz sintetizada.** Faltan las voces reales: hay que grabar los cinco episodios y montarlos, por ejemplo con Audacity.
 - El video dura 62 s, no los 4 a 5 minutos planeados, y no tiene narración hablada.
-- El audio y el video se verificaron con herramientas (duración, códecs y niveles), pero nadie los ha visto ni escuchado completos todavía.
+- El audio y el video se verificaron con herramientas (duración, códecs y niveles) y se probó la reproducción en el sitio publicado.
 - Los testimonios del podcast (Camila, Rafael, Elena, Tomás y Lucía) son **ejemplos redactados**. Deben sustituirse por entrevistas reales con consentimiento.
 - El simulador es un **índice didáctico propio**: no calcula toneladas de CO₂ ni sustituye a una calculadora de huella validada.
-- La voz de lectura depende del navegador y del sistema operativo.
-- Los scripts pasaron una revisión de sintaxis, pero faltan pruebas en navegador y de accesibilidad.
-- Las páginas de audio y video usan las etiquetas `audio` y `video` del navegador; hay que probar la reproducción abriendo los archivos con la carpeta `medios` al lado.
+- Las páginas se probaron en el sitio publicado: la portada, las tres piezas, el MP4 y los MP3 responden con código HTTP 200.
+- El video usa H.264/AAC con el átomo `moov` al inicio (faststart), de modo que puede reproducirse mientras se descarga.
 
 ## Fuentes
 
@@ -78,8 +90,8 @@ Son proyecciones preliminares con incertidumbre. Un promedio per cápita oculta 
 
 - Contrastar las cifras de 2026 con la publicación científica cuando esté disponible y con el IPCC.
 - Reemplazar los testimonios de ejemplo por entrevistas reales.
-- Grabar las voces del podcast y montar los episodios.
+- Grabar las voces reales del podcast y montar los episodios definitivos.
 - Ver y escuchar los medios completos; decidir si se amplía el video.
-- Integrar estos enlaces en la plantilla HTML "Mapa del mundo".
+- Producir la versión horizontal del video y un archivo de subtítulos SRT.
 
 Repositorio: https://github.com/harolric78-lab/Proyecto-Comunicativo-Transmedia-
