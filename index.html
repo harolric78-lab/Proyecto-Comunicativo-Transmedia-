@@ -3,57 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Huella cotidiana · Producto comunicativo transmedia</title>
+<title>Huella cotidiana · Mapa del mundo transmedia</title>
 <style>
-:root{--bg:#14182b;--panel:#1d2340;--tx:#eef1f8;--mute:#a9b2cc;--acc:#f2b84b;--ln:#2e3560}
-@media (prefers-color-scheme:light){:root{--bg:#f6f3ea;--panel:#fff;--tx:#1a1f36;--mute:#4a5273;--acc:#9a5b00;--ln:#d8d2bf}}
+:root{--bg:#14182b;--panel:#1d2340;--tx:#eef1f8;--mute:#a9b2cc;--acc:#f2b84b;--ln:#2e3560;--audio:#f2b84b;--video:#4cc9f0;--web:#ee6aa7}
+@media (prefers-color-scheme:light){:root{--bg:#f6f3ea;--panel:#fff;--tx:#1a1f36;--mute:#4a5273;--acc:#9a5b00;--ln:#d8d2bf;--audio:#9a5b00;--video:#00657f;--web:#b0105c}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,sans-serif}
 a{color:var(--acc)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-main{max-width:980px;margin:0 auto;padding:3rem 1.2rem 4rem}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+main{max-width:1000px;margin:0 auto;padding:3rem 1.2rem 4rem}
 .kicker{font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 .6rem}
-h1{font:700 clamp(2.4rem,7vw,4rem)/1.03 Georgia,serif;margin:.1em 0 .2em}
-.sub{font-size:1.15rem;color:var(--mute);max-width:44ch;margin:0 0 2.2rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
-.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1.5px solid var(--ln);border-radius:14px;padding:1.2rem 1.3rem;transition:border-color .2s,transform .2s}
-.card:hover,.card:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
-.card .num{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-.card h2{font:700 1.45rem/1.2 Georgia,serif;margin:.35rem 0 .4rem}
-.card p{margin:0;color:var(--mute);font-size:.95rem}
-.card .go{display:inline-block;margin-top:.8rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-.src{font-size:.88rem;color:var(--mute);margin-top:2.4rem;border-top:1px solid var(--ln);padding-top:1rem}
+h1{font:700 clamp(2.6rem,8vw,4.4rem)/1.02 Georgia,serif;margin:.1em 0 .25em}
+.lead{font-size:1.18rem;color:var(--mute);max-width:58ch;margin:0 0 2.4rem}
+h2{font:700 1.6rem Georgia,serif;margin:0 0 .7rem}
+.world{background:var(--panel);border:1.5px solid var(--ln);border-left:5px solid var(--acc);border-radius:14px;padding:1.3rem 1.5rem;margin-bottom:2.6rem}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 .5rem}
+.frase{font:italic 600 1.3rem/1.45 Georgia,serif;margin:0 0 .9rem}
+.dato{margin:0;color:var(--mute);font-size:.95rem}
+.dato strong{color:var(--tx)}
+
+.piezas{margin-bottom:2.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1.5px solid var(--ln);border-radius:14px;padding:1.2rem 1.3rem;transition:border-color .2s,transform .2s,box-shadow .2s;position:relative}
+.card:hover,.card:focus-visible{transform:translateY(-2px)}
+.card.elegida{box-shadow:0 0 0 3px var(--acc)}
+.card .badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px;border:1px solid currentColor}
+.card.audio .badge{color:var(--audio)}
+.card.video .badge{color:var(--video)}
+.card.web .badge{color:var(--web)}
+.card h3{font:700 1.4rem/1.2 Georgia,serif;margin:.6rem 0 .4rem}
+.card p{margin:0 0 .5rem;font-size:.93rem;color:var(--mute)}
+.card p strong{color:var(--tx)}
+.card .aud{font-style:italic}
+.card .go{display:inline-block;margin-top:.5rem;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+.arco{margin-bottom:2.8rem}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.4rem 0 1rem}
+.flow span{background:var(--panel);border:1.5px solid var(--ln);border-radius:999px;padding:.45rem 1rem;font-weight:700;font-size:.9rem}
+.flow i{color:var(--acc);font-style:normal;font-size:1.2rem}
+.arco p{color:var(--mute);margin:0}
+
+.ruta{background:var(--panel);border:1.5px solid var(--ln);border-radius:14px;padding:1.3rem 1.5rem;margin-bottom:2.8rem}
+.ruta p{color:var(--mute);margin:.2rem 0 1rem}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btns button{font:inherit;font-weight:700;padding:.55rem 1.1rem;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+.btns button[aria-pressed="true"]{background:var(--acc);color:#14182b}
+#rec{min-height:2.6em;color:var(--tx);margin:1rem 0 0}
+
+.reglas{margin-bottom:2.4rem}
+.reglas ul{margin:.3rem 0 0;padding-left:1.2rem;color:var(--mute)}
+.reglas li{margin:.45rem 0}
+.reglas strong{color:var(--tx)}
+.src{font-size:.86rem;color:var(--mute);border-top:1px solid var(--ln);padding-top:1rem;margin-top:2rem}
 </style>
 </head>
 <body>
 <main>
 <p class="kicker">Comunicación en Ciencia de Datos · Producto transmedia</p>
 <h1>Huella cotidiana</h1>
-<p class="sub">El carbono como contador invisible de la vida cotidiana: cada decisión gasta parte de un presupuesto que se agota.</p>
+<p class="lead">Un solo mundo, tres medios y tres maneras de entrar. No es una página con todo dentro: es un sistema donde cada pieza se entiende sola y, juntas, cuentan algo que ninguna cuenta por separado.</p>
 
+<section class="world" aria-label="El mundo y el dato canónico">
+<p class="tag">El mundo en una frase</p>
+<p class="frase">El carbono como contador invisible de la vida cotidiana: cada decisión gasta parte de un presupuesto que se agota.</p>
+<p class="dato"><strong>Dato canónico:</strong> según el Global Carbon Budget 2026, el presupuesto de carbono restante para limitar el calentamiento a 1,5 °C es de unos 150 mil millones de toneladas de CO₂, menos de cuatro años de emisiones al ritmo actual (Global Carbon Project, 10 de noviembre de 2026).</p>
+</section>
+
+<section class="piezas" aria-label="Las tres piezas y su aporte único">
+<h2>Tres medios, tres aportes</h2>
 <div class="grid">
-<a class="card" href="01-podcast-el-presupuesto-invisible.html">
-<span class="num">Pieza 1 · Audio</span>
-<h2>El presupuesto invisible</h2>
-<p>Las voces: cinco testimonios sobre lo que comemos, la energía de casa, lo que compramos y cómo viajamos.</p>
+<a class="card audio" id="pieza-audio" href="01-podcast-el-presupuesto-invisible.html">
+<span class="badge">Audio · Podcast</span>
+<h3>El presupuesto invisible</h3>
+<p><strong>Aporta las voces.</strong> Cinco testimonios sobre lo que comemos, la energía de casa, lo que compramos y cómo viajamos. Humaniza el dato y se escucha sin pantalla.</p>
+<p class="aud">Entra aquí si quieres entender desde las historias.</p>
 <span class="go">Escuchar →</span>
 </a>
-<a class="card" href="02-video-un-dia-en-la-vida-de-tu-huella.html">
-<span class="num">Pieza 2 · Video</span>
-<h2>Un día en la vida de tu huella</h2>
-<p>La imagen: 62 segundos para ver cómo se vacía el presupuesto de carbono de un día cualquiera.</p>
+<a class="card video" id="pieza-video" href="02-video-un-dia-en-la-vida-de-tu-huella.html">
+<span class="badge">Video · Pieza audiovisual</span>
+<h3>Un día en la vida de tu huella</h3>
+<p><strong>Aporta la imagen.</strong> 62 segundos para ver cómo se vacía el presupuesto de carbono de un día cualquiera. Hace visible lo invisible y se comparte.</p>
+<p class="aud">Entra aquí si quieres ver el problema de un vistazo.</p>
 <span class="go">Ver el video →</span>
 </a>
-<a class="card" href="03-simulador-tu-huella-bajo-control.html">
-<span class="num">Pieza 3 · Web interactiva</span>
-<h2>Tu huella bajo control</h2>
-<p>El control: mueve tus hábitos, mira cuánto pesan y recibe un perfil con un episodio recomendado.</p>
+<a class="card web" id="pieza-web" href="03-simulador-tu-huella-bajo-control.html">
+<span class="badge">Web · Simulador</span>
+<h3>Tu huella bajo control</h3>
+<p><strong>Aporta el control.</strong> Mueve tus hábitos, mira cuánto pesan y recibe un perfil con un episodio recomendado. Aquí tú produces los datos.</p>
+<p class="aud">Entra aquí si quieres probar y autoevaluarte.</p>
 <span class="go">Probar el simulador →</span>
 </a>
 </div>
+</section>
 
-<p class="src"><strong>Dato canónico:</strong> según el Global Carbon Budget 2026, el presupuesto de carbono restante para limitar el calentamiento a 1,5 °C es de unos 150 mil millones de toneladas de CO₂, menos de cuatro años de emisiones al ritmo actual (Global Carbon Project, 10 de noviembre de 2026).<br>
-Harold · La Habana, 4/12/26</p>
+<section class="arco" aria-label="El arco que conecta las piezas">
+<h2>El arco: cómo se conectan</h2>
+<div class="flow">
+<span>1 · Voces</span><i aria-hidden="true">→</i>
+<span>2 · Imagen</span><i aria-hidden="true">→</i>
+<span>3 · Control</span><i aria-hidden="true">→</i>
+<span>Vuelve al podcast</span>
+</div>
+<p>El podcast te da las voces; el video te muestra la imagen; el simulador te da el control y te recomienda un episodio según tu perfil. La historia completa solo existe si viajas entre los tres medios.</p>
+</section>
+
+<section class="ruta" aria-label="Recomendador de entrada">
+<h2>¿Por dónde entras?</h2>
+<p>Elige tu forma de consumir y te decimos por dónde empezar.</p>
+<div class="btns">
+<button type="button" data-go="audio" aria-pressed="false">Quiero escuchar</button>
+<button type="button" data-go="video" aria-pressed="false">Quiero ver</button>
+<button type="button" data-go="web" aria-pressed="false">Quiero probar</button>
+</div>
+<p id="rec" aria-live="polite">Elige una opción para ver tu punto de entrada.</p>
+</section>
+
+<section class="reglas" aria-label="Por qué es transmedia y no hipermedia">
+<h2>Por qué es transmedia y no hipermedia</h2>
+<ul>
+<li><strong>Cada pieza vive en un medio distinto:</strong> audio, video y web interactiva.</li>
+<li><strong>Cada pieza se entiende sola:</strong> tiene su propia fuente y su propia llamada a la acción.</li>
+<li><strong>Ninguna repite a otra:</strong> voces, imagen y control son aportes diferentes.</li>
+<li><strong>El sentido se completa viajando:</strong> el final de una pieza es la entrada a la siguiente.</li>
+</ul>
+</section>
+
+<p class="src">Harold · La Habana, 4/12/26 · Fuente: Global Carbon Project, <em>Global Carbon Budget 2026</em>.</p>
 </main>
+<script>
+var recs = {
+  audio: "Empieza por el pódcast «El presupuesto invisible»: cinco voces para entender el problema desde las historias.",
+  video: "Empieza por el video «Un día en la vida de tu huella»: 62 segundos para ver el presupuesto vaciarse.",
+  web: "Empieza por el simulador «Tu huella bajo control»: mueve tus hábitos y recibe tu perfil."
+};
+var btns = document.querySelectorAll('.ruta button');
+btns.forEach(function (b) {
+  b.addEventListener('click', function () {
+    btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    b.setAttribute('aria-pressed', 'true');
+    document.getElementById('rec').textContent = recs[b.dataset.go];
+    document.querySelectorAll('.card').forEach(function (c) { c.classList.remove('elegida'); });
+    var card = document.getElementById('pieza-' + b.dataset.go);
+    if (card) card.classList.add('elegida');
+  });
+});
+</script>
 </body>
 </html>
