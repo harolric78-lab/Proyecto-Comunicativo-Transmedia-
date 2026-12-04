@@ -1,0 +1,113 @@
+[
+  {
+    "id": "s01",
+    "time": "07:00",
+    "chapter": "DESPERTAR",
+    "big": "Tu día ya empezó.\nPero no lo decidiste tú.",
+    "sub": "El primer video que ves no lo elegiste: te lo eligieron.",
+    "source": "",
+    "voice": "Son las siete de la mañana. Abres los ojos y ya hay alguien decidiendo por ti.",
+    "accent": "cyan",
+    "motif": "phone"
+  },
+  {
+    "id": "s02",
+    "time": "UN DÍA EN LA VIDA DE TU FEED",
+    "chapter": "",
+    "big": "Un día en la vida\nde tu feed.",
+    "sub": "El algoritmo como personaje: elige lo que ves, compras y crees.",
+    "source": "",
+    "voice": "Esto es un día en la vida de tu feed: la historia del algoritmo que narra tu rutina sin que lo notes.",
+    "accent": "violet",
+    "motif": "none"
+  },
+  {
+    "id": "s03",
+    "time": "07:15",
+    "chapter": "DESAYUNO",
+    "big": "El desayuno\nque no buscabas.",
+    "sub": "Un video de recetas aparece primero. La compra llega sola.",
+    "source": "",
+    "voice": "Mientras desayunas, un video de recetas ocupa la pantalla. Horas después, los ingredientes ya están en tu carrito. No los buscaste: te los recomendaron.",
+    "accent": "cyan",
+    "motif": "feed"
+  },
+  {
+    "id": "s04",
+    "time": "08:30",
+    "chapter": "EN CAMINO",
+    "big": "Tu feed decide\nqué noticia ves primero.",
+    "sub": "No es la más importante: es la que más te retiene.",
+    "source": "",
+    "voice": "Vas en camino y abres las noticias. Lo primero que lees no es lo más importante del día: es lo que el sistema cree que te va a retener.",
+    "accent": "violet",
+    "motif": "headlines"
+  },
+  {
+    "id": "s05",
+    "time": "13:00",
+    "chapter": "LA COMPRA",
+    "big": "80 %\nde lo que ves\nlo eligió el algoritmo.",
+    "sub": "En Netflix, 8 de cada 10 títulos llegan por recomendación, no por búsqueda.",
+    "source": "Fuente: Gomez-Uribe & Hunt (2015), Netflix Technology Blog.",
+    "voice": "Y no es casualidad. Según Netflix, el ochenta por ciento de lo que sus usuarios ven llega por recomendación, no por búsqueda.",
+    "accent": "amber",
+    "motif": "counter",
+    "number": 80
+  },
+  {
+    "id": "s06",
+    "time": "18:00",
+    "chapter": "LO QUE CREES",
+    "big": "Lo que crees\ntambién se alimenta\nde tu feed.",
+    "sub": "Cada clic refuerza una burbuja que te muestra más de lo mismo.",
+    "source": "Fuente: estudios sobre filter bubbles y personalización.",
+    "voice": "Lo que crees también se alimenta de lo que te muestran. Cada clic refuerza una burbuja que te devuelve más de lo mismo.",
+    "accent": "violet",
+    "motif": "bubble"
+  },
+  {
+    "id": "s07",
+    "time": "23:00",
+    "chapter": "ANTES DE DORMIR",
+    "big": "Cierras los ojos.\nEl algoritmo sigue despierto.",
+    "sub": "Cada pausa, cada clic, cada segundo: datos que te describen.",
+    "source": "",
+    "voice": "Cierras los ojos. Pero el algoritmo sigue despierto, aprendiendo de cada pausa, de cada clic, de cada segundo que te quedaste mirando.",
+    "accent": "cyan",
+    "motif": "clock"
+  },
+  {
+    "id": "s08",
+    "time": "NO ES MAGIA",
+    "chapter": "",
+    "big": "Es un sistema\nde recomendación.",
+    "sub": "Aprende de tus clics, tus pausas y tu tiempo. Y decide el orden de tu mundo.",
+    "source": "Fuente: literatura sobre sistemas de recomendación.",
+    "voice": "No es magia. Es un sistema de recomendación que aprende de tu comportamiento y decide el orden de tu mundo.",
+    "accent": "green",
+    "motif": "network"
+  },
+  {
+    "id": "s09",
+    "time": "LA PREGUNTA",
+    "chapter": "",
+    "big": "¿Cuánto de tu día\nelegiste tú?",
+    "sub": "La próxima vez que abras el feed, pregúntate quién está eligiendo.",
+    "source": "",
+    "voice": "Entonces la pregunta no es qué te muestra el algoritmo. Es cuánto de tu día elegiste tú.",
+    "accent": "amber",
+    "motif": "none"
+  },
+  {
+    "id": "s10",
+    "time": "HAZ EL TEST",
+    "chapter": "",
+    "big": "Tu feed\nbajo control.",
+    "sub": "Entra a la web interactiva, mueve las variables y descubre tu perfil.",
+    "source": "Web: Tu feed bajo control · Pódcast: El narrador invisible",
+    "voice": "Entra a la web interactiva, mueve las variables y descubre qué tanto controlas tu feed. Y escucha el pódcast: El narrador invisible.",
+    "accent": "green",
+    "motif": "cta"
+  }
+]
