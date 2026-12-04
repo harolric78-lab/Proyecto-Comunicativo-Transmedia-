@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu feed bajo control · Simulador · Algoritmos cotidianos</title>
+<style>
+:root{--bg:#14182b;--panel:#1d2340;--tx:#eef1f8;--mute:#a9b2cc;--acc:#ee6aa7;--ln:#2e3560;--yo:#4cc9f0}
+@media (prefers-color-scheme:light){:root{--bg:#f7f1f5;--panel:#fff;--tx:#2a1530;--mute:#5d4466;--acc:#b0105c;--ln:#e0cfd9;--yo:#00657f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,sans-serif}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:.9rem 1.2rem;border-bottom:1px solid var(--ln);font-size:.95rem}
+nav a[aria-current]{font-weight:700;text-decoration:none;color:var(--tx)}
+main{max-width:760px;margin:0 auto;padding:2rem 1.2rem 4rem}
+h1{font:700 clamp(2.2rem,7vw,3.6rem)/1.05 Georgia,serif;margin:.2em 0}
+h2{font:700 1.5rem Georgia,serif;margin:2rem 0 .4rem}
+.lema{color:var(--acc);font:italic 1.2rem Georgia,serif}
+fieldset{border:1px solid var(--ln);border-radius:10px;background:var(--panel);margin:1rem 0;padding:1rem 1.2rem}
+legend{font-weight:700;padding:0 .4rem}
+label{display:block;margin:.8rem 0 .1rem}
+input[type=range]{width:100%;accent-color:var(--acc)}
+output{font-weight:700;color:var(--acc)}
+.feed{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:1rem 0}
+.feed i{height:54px;border-radius:8px;background:var(--acc);transition:background .4s}
+.feed i.yo{background:var(--yo)}
+.meter{font:700 3rem/1 Georgia,serif;color:var(--acc)}
+.q{margin:.9rem 0}
+.q label{display:inline;margin-right:1rem}
+.btn{font:inherit;padding:.5rem 1rem;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer;font-weight:700;text-decoration:none;display:inline-block;margin:.2rem .3rem .2rem 0}
+.btn.o{background:none;color:var(--acc)}
+.res{display:none;background:var(--panel);border:1px solid var(--acc);border-radius:10px;padding:1rem 1.2rem;margin-top:1rem}
+.src{font-size:.88rem;color:var(--mute);margin-top:2rem}
+@media (prefers-reduced-motion:reduce){.feed i{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Piezas del proyecto">
+<a href="01-podcast-el-narrador-invisible.html">Podcast: las voces</a>
+<a href="02-reel-un-dia-en-la-vida-de-tu-feed.html">Video: la imagen</a>
+<a href="03-simulador-tu-feed-bajo-control.html" aria-current="page">Simulador: el control</a>
+</nav>
+<main>
+<p class="lema">Pieza 3 · el control</p>
+<h1>Tu feed bajo control</h1>
+<p>Mueve tres variables y observa cuánto de tu feed lo decide el algoritmo. Luego responde cuatro preguntas y recibe un perfil y un episodio del podcast. Esta es una simulación educativa, no una medición de ninguna plataforma real.</p>
+<fieldset>
+<legend>Tus hábitos</legend>
+<label for="sc">Tiempo de scroll al día: <output id="o1">120</output> min</label>
+<input type="range" id="sc" min="0" max="300" step="10" value="120">
+<label for="cl">Clics en contenido sugerido: <output id="o2">50</output> %</label>
+<input type="range" id="cl" min="0" max="100" step="5" value="50">
+<label for="pa">Pausas conscientes por hora: <output id="o3">2</output></label>
+<input type="range" id="pa" min="0" max="6" step="1" value="2">
+</fieldset>
+<p>Tu feed ahora. En color de acento, lo que decide el algoritmo; en azul, lo que decides tú.</p>
+<div class="feed" id="feed" aria-hidden="true"></div>
+<p class="meter" id="mt" aria-live="polite">0 %</p>
+<p id="mtx">del feed lo decide el algoritmo, según la simulación. Como referencia, Netflix calcula que cerca del 80 % de lo que se ve allí llega por recomendación (Gomez-Uribe &amp; Hunt, 2015).</p>
+
+<h2>Autodiagnóstico</h2>
+<form id="qz" onsubmit="return false">
+<div class="q">1. ¿Escuchas o ves casi siempre lo que te sugieren?
+<label><input type="radio" name="a" value="1"> Sí</label><label><input type="radio" name="a" value="0" checked> No</label></div>
+<div class="q">2. ¿Tu primera noticia del día viene de un feed?
+<label><input type="radio" name="b" value="1"> Sí</label><label><input type="radio" name="b" value="0" checked> No</label></div>
+<div class="q">3. ¿Compras cosas que viste sugeridas sin haberlas buscado?
+<label><input type="radio" name="c" value="1"> Sí</label><label><input type="radio" name="c" value="0" checked> No</label></div>
+<div class="q">4. ¿Casi todo lo que ves coincide con lo que ya piensas?
+<label><input type="radio" name="d" value="1"> Sí</label><label><input type="radio" name="d" value="0" checked> No</label></div>
+<button class="btn" id="go" type="button">Ver mi perfil</button>
+</form>
+<div class="res" id="res" aria-live="polite" tabindex="-1">
+<h2 id="pf"></h2><p id="pt"></p>
+<a class="btn" id="ep" href="01-podcast-el-narrador-invisible.html">Escuchar episodio recomendado</a>
+<button class="btn o" id="sh" type="button">Compartir mi resultado</button>
+<a class="btn o" href="02-reel-un-dia-en-la-vida-de-tu-feed.html">Ver el video</a>
+<p id="msg" class="src" role="status"></p>
+</div>
+<p class="src">Fuente: datos y testimonios de las piezas 1 y 2; literatura sobre sistemas de recomendación; Gomez-Uribe &amp; Hunt (2015), Netflix Technology Blog. Las puntuaciones son un modelo didáctico propio, no un estudio.</p>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},F=$('feed'),score=0;
+for(var n=0;n<24;n++)F.appendChild(document.createElement('i'));
+function calc(){
+  var s=+$('sc').value,c=+$('cl').value,p=+$('pa').value;
+  $('o1').textContent=s;$('o2').textContent=c;$('o3').textContent=p;
+  score=Math.max(0,Math.min(100,Math.round(.5*c+.3*(s/300*100)-.2*(p/6*100)+20)));
+  $('mt').textContent=score+' %';
+  var on=Math.round(score/100*24);
+  for(var i=0;i<24;i++)F.children[i].className=i<on?'':'yo'
+}
+['sc','cl','pa'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('go').onclick=function(){
+  var f=document.forms.qz,v=['a','b','c','d'].map(function(k){return +f.elements[k].value}),sum=v.reduce(function(a,b){return a+b},0);
+  var total=Math.min(100,score+sum*5),idx=v.indexOf(1),perfil,txt,ep;
+  if(total<35||sum===0){perfil='Explorador consciente';txt='Buscas más de lo que aceptas. Tu feed responde a tus decisiones.';ep=5}
+  else{ep=idx+1;
+    perfil=total>65?'Delegador total':'Copiloto';
+    txt=total>65?'Dejas que el algoritmo decida buena parte de tu día.':'Compartes el control con el algoritmo, pero puedes reclamar más.'}
+  var t=['','tus gustos','cómo te informas','lo que compras','lo que crees','recuperar el control'][ep];
+  $('pf').textContent='Tu perfil: '+perfil+' ('+total+' %)';
+  $('pt').textContent=txt+' Tu episodio sugerido trata de '+t+'.';
+  $('ep').href='01-podcast-el-narrador-invisible.html#ep'+ep;
+  $('res').style.display='block';$('res').focus();
+  $('res').dataset.share='Mi perfil en "Tu feed bajo control": '+perfil+' ('+total+' % decidido por el algoritmo). ¿Y el tuyo?'
+};
+$('sh').onclick=function(){
+  var t=$('res').dataset.share;
+  try{
+    if(navigator.share){navigator.share({text:t,url:location.href})}
+    else{navigator.clipboard.writeText(t+' '+location.href).then(function(){$('msg').textContent='Copiado al portapapeles.'})}
+  }catch(e){$('msg').textContent=t}
+};
+</script>
+</body>
+</html>

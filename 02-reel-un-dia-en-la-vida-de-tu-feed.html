@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un día en la vida de tu feed · Video · Algoritmos cotidianos</title>
+<style>
+:root{--bg:#14182b;--tx:#eef1f8;--mute:#a9b2cc;--acc:#4cc9f0;--ln:#2e3560}
+@media (prefers-color-scheme:light){:root{--bg:#eef3f8;--tx:#10213a;--mute:#41516d;--acc:#00657f;--ln:#c4d2e0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:.9rem 1.2rem;border-bottom:1px solid var(--ln);font-size:.95rem}
+nav a[aria-current]{font-weight:700;text-decoration:none;color:var(--tx)}
+main{max-width:920px;margin:0 auto;padding:1.5rem 1.2rem 3rem;display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;align-items:flex-start}
+.info{flex:1 1 280px;max-width:420px}
+h1{font:700 clamp(2rem,6vw,3rem)/1.05 Georgia,serif;margin:.2em 0}
+.lema{color:var(--acc);font:italic 1.2rem Georgia,serif}
+.btn{font:inherit;padding:.5rem 1rem;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:#10213a;cursor:pointer;font-weight:700;text-decoration:none;display:inline-block;margin:.2rem .3rem .2rem 0}
+.btn.o{background:none;color:var(--acc)}
+.stage{position:relative;width:min(360px,100%);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0b0f20;color:#eef1f8;border:1px solid var(--ln)}
+.sc{position:absolute;inset:0;padding:1.4rem;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .6s}
+.sc.on{opacity:1}
+.sc h2{font:700 1.7rem/1.15 Georgia,serif;margin:.4rem 0}
+.sc p{margin:0;color:#c9d2ea;font-size:1.02rem}
+.alg{position:absolute;top:14%;left:50%;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:#4cc9f0;display:grid;place-items:center;transition:transform 1.2s}
+.alg::after{content:"";width:26px;height:26px;border-radius:50%;background:#0b0f20;box-shadow:inset 6px 0 0 #fff}
+.tiles{position:absolute;top:38%;left:1.4rem;right:1.4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tiles i{height:46px;border-radius:8px;background:#2e3560;transition:all .8s}
+.tiles i.r{background:#4cc9f0}
+.tiles i.g{opacity:.15}
+.big{font:700 5rem/1 Georgia,serif;color:#4cc9f0}
+.bar{position:absolute;left:0;top:0;height:4px;background:#4cc9f0;width:0}
+.cap{font-size:.88rem;color:var(--mute);margin-top:.6rem;max-width:360px}
+@media (prefers-reduced-motion:reduce){.sc,.alg,.tiles i{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Piezas del proyecto">
+<a href="01-podcast-el-narrador-invisible.html">Podcast: las voces</a>
+<a href="02-reel-un-dia-en-la-vida-de-tu-feed.html" aria-current="page">Video: la imagen</a>
+<a href="03-simulador-tu-feed-bajo-control.html">Simulador: el control</a>
+</nav>
+<main>
+<div class="info">
+<p class="lema">Pieza 2 · la imagen</p>
+<h1>Un día en la vida de tu feed</h1>
+<p>Animación vertical de unos 60 segundos (el video completo dura 4 a 5 minutos). El algoritmo es un personaje: sigue tus pausas y reordena tu día. Aquí el proceso se vuelve imagen.</p>
+<button class="btn" id="play">Reproducir</button><button class="btn o" id="voz" aria-pressed="false">Narración: apagada</button>
+<p>
+<a class="btn o" href="01-podcast-el-narrador-invisible.html#ep1">Escuchar las voces</a>
+<a class="btn o" href="03-simulador-tu-feed-bajo-control.html">Entrar al simulador</a></p>
+<p class="cap">Fuente: Gomez-Uribe &amp; Hunt (2015), Netflix Technology Blog; YouTube Official Blog; estudios sobre filter bubbles y personalización. Los subtítulos aparecen siempre en pantalla.</p>
+</div>
+<div class="stage" role="region" aria-label="Video animado, subtitulado" aria-live="polite" id="stage">
+<div class="bar" id="bar"></div>
+<div class="alg" id="alg" aria-hidden="true"></div>
+<div class="tiles" id="tiles" aria-hidden="true"></div>
+<div id="scs"></div>
+</div>
+</main>
+<script>
+var S=[
+{h:"Despertar",p:"Todavía no abres los ojos y ya decidió qué vas a ver.",d:5000,a:"translateY(0)",f:[]},
+{h:"Desayuno",p:"Lo que te gusta sube. Lo que no, desaparece.",d:5000,a:"translate(-70px,40px)",f:[0,1,2,5,9]},
+{h:"La compra",p:"No buscaste esto. Te lo mostraron.",d:5000,a:"translate(70px,80px)",f:[1,3,4,6,10,11]},
+{h:"La primera noticia",p:"Lo que lees primero moldea lo que crees.",d:5000,a:"translate(0,120px) scale(1.3)",f:[0,1,2,3,4,5,6,7]},
+{h:"80 %",p:"Cerca del 80 % de lo que se ve en Netflix llega por recomendación (Gomez-Uribe & Hunt, 2015).",d:6000,a:"translateY(0)",f:[0,1,2,3,4,5,6,7,8,9],big:1},
+{h:"¿Cuánto decides tú?",p:"Compruébalo: mueve tus variables en el simulador.",d:6000,a:"translateY(0)",f:[],end:1}
+];
+var scs=document.getElementById('scs'),tl=document.getElementById('tiles'),alg=document.getElementById('alg'),bar=document.getElementById('bar');
+var T=[],k,run=0,voz=false;
+for(k=0;k<12;k++){tl.appendChild(document.createElement('i'))}
+S.forEach(function(s,i){
+  var d=document.createElement('div');d.className='sc';
+  d.innerHTML=(s.big?'<div class="big">80 %</div>':'<h2>'+s.h+'</h2>')+'<p>'+s.p+'</p>'+
+  (s.end?'<p style="margin-top:1rem"><a class="btn" href="03-simulador-tu-feed-bajo-control.html">Probar el simulador</a> <a class="btn o" style="color:#4cc9f0;border-color:#4cc9f0" href="01-podcast-el-narrador-invisible.html#ep1">Escuchar el podcast</a></p>':'');
+  scs.appendChild(d)
+});
+function show(i){
+  var el=scs.children;
+  for(var j=0;j<el.length;j++)el[j].classList.toggle('on',j===i);
+  alg.style.transform=S[i].a;
+  for(var q=0;q<12;q++){tl.children[q].className=S[i].f.indexOf(q)>-1?'r':(S[i].f.length?'g':'')}
+  if(voz&&window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(S[i].h==='80 %'?S[i].p:S[i].h+'. '+S[i].p);u.lang='es-ES';speechSynthesis.speak(u)}
+}
+function go(i){
+  if(i>=S.length)return;
+  var id=run;show(i);
+  bar.style.transition='none';bar.style.width=(i/S.length*100)+'%';
+  setTimeout(function(){bar.style.transition='width '+S[i].d+'ms linear';bar.style.width=((i+1)/S.length*100)+'%'},30);
+  setTimeout(function(){if(id===run)go(i+1)},S[i].d)
+}
+document.getElementById('play').onclick=function(){run++;if(window.speechSynthesis)speechSynthesis.cancel();go(0);this.textContent='Reiniciar'};
+document.getElementById('voz').onclick=function(){voz=!voz;this.setAttribute('aria-pressed',voz);this.textContent='Narración: '+(voz?'activada':'apagada')};
+show(0);
+</script>
+</body>
+</html>

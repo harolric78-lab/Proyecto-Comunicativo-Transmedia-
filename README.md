@@ -1,21 +1,25 @@
-# Proyecto Comunicativo Transmedia
+# Algoritmos cotidianos — Producto comunicativo transmedia
 
-Trabajos de la asignatura **Comunicación en Ciencia de Datos**.
+Trabajo de la asignatura **Comunicación en Ciencia de Datos**.
 
-## Entregable principal
+Mundo narrativo: *el algoritmo como narrador invisible de la vida cotidiana: decide lo que ves, compras y crees*.
 
-- `mapa-del-mundo-algoritmos-cotidianos.html` — Mapa del mundo del sistema transmedia **«Algoritmos cotidianos»**: pódcast «El narrador invisible», video «Un día en la vida de tu feed» y web interactiva «Tu feed bajo control».
+## Las tres piezas
 
-## Pieza audiovisual — video animado
+| Pieza | Medio | Aporte | Archivo |
+|---|---|---|---|
+| **1 · El narrador invisible** | Podcast (audio on-demand) | Las voces: testimonios que humanizan el dato | `01-podcast-el-narrador-invisible.html` |
+| **2 · Un día en la vida de tu feed** | Video animado | La imagen: el algoritmo como personaje | `02-reel-un-dia-en-la-vida-de-tu-feed.html` |
+| **3 · Tu feed bajo control** | Web interactiva / simulador | El control: experimentación y autodiagnóstico | `03-simulador-tu-feed-bajo-control.html` |
 
-- `pieza_2_video/un_dia_en_la_vida_de_tu_feed_vertical.mp4` — versión 9:16 (1080×1920) para Reels, TikTok y Shorts.
-- `pieza_2_video/un_dia_en_la_vida_de_tu_feed_horizontal.mp4` — versión 16:9 (1920×1080) para YouTube.
-- `pieza_2_video/guion_video.md` — guion escena por escena, narración y biblia de datos.
-- `pieza_2_video/render_video.py` y `scenes.json` — fuente reproducible del video (Python + ffmpeg).
+## Arco
 
-## Otros materiales del curso
+El podcast pone las **voces**, el video pone la **imagen** y la web pone el **control**. El podcast invita al video; el video invita al simulador; el simulador recomienda un episodio del podcast según el perfil.
 
-- `docs/`, `pieza_1_podcast/`, `pieza_2_reel/`, `pieza_3_web/` — sistema transmedia «La costa que se corre» (cambio climático y costas de Cuba).
-- `sistema_quien_escribio_esto/` — sistema transmedia «¿Quién escribió esto?» (internet sintético).
-- `definiciones_productos_comunicativos_est.md` — compendio de definiciones.
-- `ejercicio_un_hallazgo_un_mundo_transmedia_aula.pdf` — ejercicio de aula.
+## Dato canónico
+
+Según Netflix, el **80 %** del contenido que sus usuarios ven llega por recomendación del algoritmo y no por búsqueda (Gomez-Uribe & Hunt, 2015; Netflix Technology Blog).
+
+## Cómo abrir
+
+Abre cualquiera de los tres archivos `.html` en el navegador; los enlaces internos funcionan entre ellos.
