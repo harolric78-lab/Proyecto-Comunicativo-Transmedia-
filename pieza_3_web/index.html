@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El mar avanza 95 · La costa que se corre</title>
+  <meta name="description" content="Especial web transmedia: el ascenso del nivel del mar en Cuba. Cifras canónicas, proyecciones 2050–2100, erosión costera y Tarea Vida. Fuente: Tercera Comunicación Nacional a la CMNUCC (2020).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">La costa que se corre</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Secciones">
+        <a href="#dato">El dato</a>
+        <a href="#proyecciones">Proyecciones</a>
+        <a href="#costa">La costa</a>
+        <a href="#asentamientos">Asentamientos</a>
+        <a href="#tarea-vida">Tarea Vida</a>
+        <a href="#limites">Límites</a>
+        <a href="#fuentes" class="nav-cta">Fuentes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Especial web · Sistema transmedia · Comunicación en Ciencia de Datos</p>
+          <h1>El mar avanza <span class="accent">95</span> centímetros</h1>
+          <p class="lead">
+            Para <strong>2100</strong>, el nivel medio del mar en Cuba podría subir
+            <strong>95,0 cm</strong>; para <strong>2050</strong>, <strong>29,3 cm</strong>.
+            Mientras tanto, la costa ya se corre <strong>1,2 metros al año</strong>.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#proyecciones">Ver las proyecciones</a>
+            <a class="btn btn-ghost" href="#fuentes">Ver la fuente</a>
+          </div>
+          <p class="hero-source">
+            Fuente canónica: Tercera Comunicación Nacional a la CMNUCC (2020), CITMA.
+          </p>
+        </div>
+        <div class="hero-stat" aria-hidden="true">
+          <div class="stat-ring">
+            <span class="stat-number" data-count="95" data-decimals="0">0</span>
+            <span class="stat-unit">cm</span>
+            <span class="stat-caption">para 2100</span>
+          </div>
+          <div class="stat-baseline">+29,3 cm para 2050</div>
+        </div>
+      </div>
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,64 C240,110 480,10 720,48 C960,86 1200,30 1440,70 L1440,120 L0,120 Z" fill="rgba(0,229,255,0.08)"></path>
+          <path d="M0,86 C300,40 600,110 900,74 C1140,46 1320,90 1440,80 L1440,120 L0,120 Z" fill="rgba(0,229,255,0.12)"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <section class="kpis" aria-label="Cifras clave">
+      <div class="container kpi-grid">
+        <article class="kpi">
+          <span class="kpi-value">+6,77 cm</span>
+          <span class="kpi-label">Subida observada desde 1960</span>
+          <span class="kpi-src">Tarea Vida / CITMA</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-value">1,2 m/año</span>
+          <span class="kpi-label">Retroceso promedio de la costa</span>
+          <span class="kpi-src">Tarea Vida / CITMA</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-value">136</span>
+          <span class="kpi-label">Asentamientos en riesgo hasta 2100</span>
+          <span class="kpi-src">Tarea Vida / CITMA</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-value">5 746 km</span>
+          <span class="kpi-label">Costa de la isla de Cuba</span>
+          <span class="kpi-src">ONEI, Anuario 2022</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- EL DATO -->
+    <section class="section" id="dato">
+      <div class="container narrow">
+        <p class="eyebrow">1 · El dato canónico</p>
+        <h2>Una cifra, una fuente, tres piezas</h2>
+        <p>
+          Este especial web es la pieza de <strong>exploración</strong> de un sistema transmedia de tres
+          piezas. Todas comparten la misma biblia de datos: la proyección oficial de
+          <strong>+95,0 cm para 2100</strong> (y <strong>+29,3 cm para 2050</strong>) de la
+          <strong>Tercera Comunicación Nacional a la CMNUCC</strong>, presentada en 2020 a partir del
+          Macroproyecto sobre Ascenso del Nivel Medio del Mar.
+        </p>
+        <p>
+          El pódcast cuenta <em>cómo se mide y quién decide</em>; el reel detiene el scroll con la
+          <em>urgencia en 75 segundos</em>; aquí puedes <em>explorar los números, verificar la fuente
+          y citarlos</em>. Ninguna pieza contiene todo.
+        </p>
+
+        <div class="callout callout-global">
+          <h3>Dato complementario (no canónico)</h3>
+          <p>
+            En <strong>2024</strong>, el nivel medio global alcanzó <strong>105,8 mm</strong> sobre el
+            promedio de 1993: el récord por 13.º año consecutivo
+            (<a href="https://www.ncei.noaa.gov/sites/default/files/2026-01/SoC-in-2024-ExecSummary.pdf" target="_blank" rel="noopener">NOAA, <em>State of the Climate in 2024</em></a>).
+            Contexto, no cifra del caso: se distingue de las cifras cubanas para no mezclar fuentes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECCIONES -->
+    <section class="section section-alt" id="proyecciones">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">2 · Proyecciones</p>
+            <h2>2050 y 2100: dos fechas, un ascenso</h2>
+          </div>
+          <p class="section-intro">
+            El Macroproyecto nacional actualizó las proyecciones de elevación del nivel medio del mar
+            para dos horizontes. Son <strong>medianas</strong>: el valor más probable entre modelos,
+            con rango de incertidumbre — no un calendario exacto por punto de la costa.
+          </p>
+        </div>
+        <div class="panel">
+          <canvas id="chartProyecciones" height="220" role="img"
+            aria-label="Gráfico de barras: +29,3 centímetros para 2050 y +95,0 centímetros para 2100"></canvas>
+          <p class="chart-note">
+            Elevación proyectada del nivel medio del mar en Cuba (cm). Fuente: Tercera Comunicación
+            Nacional a la CMNUCC (2020).
+          </p>
+        </div>
+        <div class="card-row">
+          <article class="card">
+            <h3>Qué significa 29,3 cm</h3>
+            <p>
+              Para 2050, una subida de casi un tercio de metro sobre el nivel actual: suficiente para
+              que las marejadas entren más adentro en zonas bajas y para acelerar la erosión ya
+              observada.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Qué significa 95 cm</h3>
+            <p>
+              Para 2100, casi un metro: con topografía baja, la inundación permanente alcanzaría
+              asentamientos completos. No es «95 cm de agua sobre Cuba» — es el mar que llega más
+              arriba.
+            </p>
+          </article>
+          <article class="card card-warn">
+            <h3>Qué NO significa</h3>
+            <p>
+              No dice en qué año se inundará cada asentamiento, ni que la cifra se cumpla al
+              milímetro en cada punto. Ver <a href="#limites">Límites del dato</a>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LA COSTA -->
+    <section class="section" id="costa">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">3 · La costa que se corre</p>
+            <h2>Ya no es solo una proyección</h2>
+          </div>
+          <p class="section-intro">
+            De <strong>505 playas</strong> registradas se han evaluado <strong>247</strong>; de esas,
+            <strong>208 (84,2 %)</strong> presentan indicios de erosión. El retroceso promedio de la
+            línea de costa en playas arenosas se estima en <strong>1,2 metros por año</strong>.
+          </p>
+        </div>
+        <div class="split">
+          <div class="panel">
+            <h3 class="panel-title">Playas: registradas, evaluadas, en erosión</h3>
+            <canvas id="chartPlayas" height="260" role="img"
+              aria-label="Gráfico de barras: 505 playas registradas, 247 evaluadas, 208 con indicios de erosión"></canvas>
+            <p class="chart-note">Fuente: Tarea Vida (CITMA).</p>
+          </div>
+          <div class="panel">
+            <h3 class="panel-title">Ecosistemas que amortiguan el mar</h3>
+            <ul class="fact-list">
+              <li>
+                <strong>−93 km</strong>
+                <span>de manglares perdidos en 62 años (cobertura reducida)</span>
+              </li>
+              <li>
+                <strong>3 %</strong>
+                <span>de crestas arrecifales en buen estado</span>
+              </li>
+              <li>
+                <strong>40 % + 29 %</strong>
+                <span>de crestas muy deterioradas y extremadamente deterioradas</span>
+              </li>
+              <li>
+                <strong>1,2 m/año</strong>
+                <span>de retroceso promedio de la línea de costa arenosa</span>
+              </li>
+            </ul>
+            <p class="chart-note">Fuente: Tarea Vida (CITMA).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASENTAMIENTOS -->
+    <section class="section section-alt" id="asentamientos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">4 · Asentamientos y familias</p>
+            <h2>Detrás de la cifra: 20 327 personas</h2>
+          </div>
+          <p class="section-intro">
+            Hasta 2100, <strong>136 asentamientos costeros</strong> serían afectados por inundación
+            permanente. Hacia 2050, <strong>22 desaparecerían</strong> y <strong>111</strong>
+            tendrían afectaciones parciales.
+          </p>
+        </div>
+        <div class="kpi-grid kpi-grid-3">
+          <article class="kpi kpi-lg">
+            <span class="kpi-value">136</span>
+            <span class="kpi-label">asentamientos afectados por inundación permanente hasta 2100</span>
+          </article>
+          <article class="kpi kpi-lg">
+            <span class="kpi-value">7 431</span>
+            <span class="kpi-label">viviendas impactadas por esa inundación permanente</span>
+          </article>
+          <article class="kpi kpi-lg">
+            <span class="kpi-value">20 327</span>
+            <span class="kpi-label">personas detrás de esas viviendas</span>
+          </article>
+        </div>
+        <p class="source-line">Fuente: Tarea Vida (CITMA), cifras de actualización presentadas a la Asamblea Nacional.</p>
+      </div>
+    </section>
+
+    <!-- TAREA VIDA -->
+    <section class="section" id="tarea-vida">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">5 · Política pública</p>
+            <h2>Tarea Vida: el plan que ya empezó</h2>
+          </div>
+          <p class="section-intro">
+            Aprobado el <strong>25 de abril de 2017</strong> por el Consejo de Ministros: Plan de
+            Estado para el enfrentamiento al cambio climático. <strong>5 acciones estratégicas</strong>,
+            <strong>11 tareas</strong> y <strong>15 zonas priorizadas</strong>.
+          </p>
+        </div>
+        <div class="card-row card-row-5">
+          <article class="card card-num"><span class="num">1</span><p>No permitir nuevas construcciones en asentamientos amenazados; reducir la densidad demográfica en zonas bajas.</p></article>
+          <article class="card card-num"><span class="num">2</span><p>Infraestructura adaptada a inundaciones costeras en las zonas bajas.</p></article>
+          <article class="card card-num"><span class="num">3</span><p>Adaptar la agricultura a la elevación del mar y a la sequía.</p></article>
+          <article class="card card-num"><span class="num">4</span><p>Reducir cultivos cerca de la costa por intrusión salina; diversificar variedades.</p></article>
+          <article class="card card-num"><span class="num">5</span><p>Reordenar urbano de asentamientos amenazados, empezando por soluciones naturales de menor costo.</p></article>
+        </div>
+        <div class="split split-zones">
+          <div class="panel">
+            <h3 class="panel-title">Zonas priorizadas (muestra)</h3>
+            <ul class="tag-list">
+              <li>Litoral norte de La Habana</li>
+              <li>Bahía de La Habana</li>
+              <li>Sur de Artemisa y Mayabeque</li>
+              <li>Zona Especial de Desarrollo de Mariel</li>
+              <li>Varadero y corredores turísticos</li>
+              <li>Cayos de Villa Clara y Ciego de Ávila</li>
+              <li>Cienfuegos</li>
+              <li>Manzanillo · Moa · Niquero</li>
+              <li>Bahía de Santiago de Cuba</li>
+              <li>Baracoa</li>
+              <li>Zonas con intrusión salina</li>
+              <li>+ otras 3 priorizadas en el plan</li>
+            </ul>
+            <p class="chart-note">Fuente: Tarea Vida (CITMA), 15 zonas priorizadas.</p>
+          </div>
+          <div class="panel panel-highlight">
+            <h3 class="panel-title">Primer resultado</h3>
+            <p class="big-stat"><span data-count="158">0</span> viviendas</p>
+            <p>
+              Trasladadas en la primera etapa <strong>2018–2019</strong>: el <strong>11 %</strong> de
+              las viviendas en asentamientos con afectación total al 2050. Familias reales, plan en
+              marcha — avances lentos y preguntas pendientes.
+            </p>
+            <p class="chart-note">Fuente: Tarea Vida (CITMA).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÍMITES -->
+    <section class="section section-alt" id="limites">
+      <div class="container narrow">
+        <p class="eyebrow">6 · Límites</p>
+        <h2>Lo que el dato NO permite afirmar</h2>
+        <div class="callout callout-limit">
+          <p>
+            La proyección de <strong>+95 cm</strong> no significa que 95 cm de agua cubran la isla ni
+            que el mar llegue ese día a un lugar exacto: es una <strong>mediana con rango de
+            incertidumbre</strong>, y la inundación depende de la topografía, la erosión y los eventos
+            extremos. El dato <strong>tampoco indica</strong> en qué año se inundará cada asentamiento
+            ni cuánto costará reubicar a cada familia.
+          </p>
+        </div>
+        <p>
+          Pregunta abierta que el dato no responde — y que este sistema invita a investigar:
+          <strong>¿en qué año exacto llegarán las inundaciones permanentes a cada asentamiento, y
+          con qué costo se podrán reubicar sus 7 431 viviendas?</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- SISTEMA TRANSMEDIA -->
+    <section class="section" id="piezas">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">7 · El sistema completo</p>
+            <h2>Tres piezas, un mundo</h2>
+          </div>
+          <p class="section-intro">
+            Regla de oro: si dos piezas dicen lo mismo, una sobra. Cada pieza aporta lo que las otras
+            no pueden.
+          </p>
+        </div>
+        <div class="card-row">
+          <article class="card piece-card">
+            <span class="piece-tag">Pieza 1 · Audiencia 1</span>
+            <h3>Pódcast «La costa que se corre»</h3>
+            <p><strong>Aporte:</strong> el proceso — cómo se mide, cómo se proyecta y quién decide.</p>
+            <p class="piece-file">→ <code>pieza_1_podcast/guion_y_transcripcion.md</code></p>
+          </article>
+          <article class="card piece-card">
+            <span class="piece-tag">Pieza 2 · Audiencia 3</span>
+            <h3>Reel «1,2 metros por año»</h3>
+            <p><strong>Aporte:</strong> la urgencia y la escala humana en 75 segundos.</p>
+            <p class="piece-file">→ <code>pieza_2_reel/storyboard_y_guion.md</code></p>
+          </article>
+          <article class="card piece-card piece-current">
+            <span class="piece-tag">Pieza 3 · Audiencias 1 y 2</span>
+            <h3>Especial web «El mar avanza 95»</h3>
+            <p><strong>Aporte:</strong> exploración, gráficos, límites y fuentes para citar.</p>
+            <p class="piece-file">→ estás aquí</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUENTES -->
+    <section class="section section-alt" id="fuentes">
+      <div class="container narrow">
+        <p class="eyebrow">8 · Fuentes</p>
+        <h2>Trazabilidad completa</h2>
+        <ol class="sources">
+          <li>
+            CITMA (2020). <em>Tercera Comunicación Nacional a la Convención Marco de las Naciones
+            Unidas sobre Cambio Climático</em>. La Habana: Macroproyecto sobre Ascenso del Nivel Medio
+            del Mar. — Cifras canónicas: +29,3 cm (2050), +95,0 cm (2100).
+          </li>
+          <li>
+            Tarea Vida / CITMA. <em>Plan de Estado para el Enfrentamiento al Cambio Climático</em>
+            (aprobado 25 de abril de 2017) y material de actualización (tareavidacuba.cu). —
+            Retroceso 1,2 m/año; 208 de 247 playas; 136 asentamientos; 7 431 viviendas; 20 327
+            personas; 158 viviendas trasladadas; zonas priorizadas; ecosistemas.
+          </li>
+          <li>
+            ONEI (2023). <em>Anuario Estadístico de Cuba 2022. Territorio</em>. — Costa: 5 746 km
+            (isla de Cuba) + 327 km (Isla de la Juventud).
+          </li>
+          <li>
+            NOAA / NCEI (2025). <em>State of the Climate in 2024</em> (resumen ejecutivo). —
+            105,8 mm sobre 1993 en 2024 (contexto global complementario, no canónico).
+          </li>
+        </ol>
+        <p class="ethics">
+          <strong>Ética:</strong> toda cifra de este sitio procede de las fuentes anteriores; no se
+          inventaron comparaciones. El límite del dato se declara en la sección 6.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">La costa que se corre</p>
+        <p class="footer-sub">Sistema transmedia · Comunicación en Ciencia de Datos (2026)</p>
+      </div>
+      <p class="footer-note">
+        Cifra canónica: +95,0 cm para 2100 · Tercera Comunicación Nacional a la CMNUCC (2020)
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
