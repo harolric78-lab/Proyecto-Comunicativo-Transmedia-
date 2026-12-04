@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un día en la vida de tu huella · Video · Huella cotidiana</title>
+<style>
+:root{--bg:#14182b;--tx:#eef1f8;--mute:#a9b2cc;--acc:#4cc9f0;--ln:#2e3560}
+@media (prefers-color-scheme:light){:root{--bg:#eef3f8;--tx:#10213a;--mute:#41516d;--acc:#00657f;--ln:#c4d2e0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:.9rem 1.2rem;border-bottom:1px solid var(--ln);font-size:.95rem}
+nav a[aria-current]{font-weight:700;text-decoration:none;color:var(--tx)}
+main{max-width:960px;margin:0 auto;padding:1.5rem 1.2rem 3rem;display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;align-items:flex-start}
+.info{flex:1 1 300px;max-width:440px}
+h1{font:700 clamp(2rem,6vw,3rem)/1.05 Georgia,serif;margin:.2em 0}
+.lema{color:var(--acc);font:italic 1.2rem Georgia,serif}
+p{margin:.8em 0}
+.btn{font:inherit;padding:.5rem 1rem;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:#10213a;cursor:pointer;font-weight:700;text-decoration:none;display:inline-block;margin:.2rem .3rem .2rem 0}
+.btn.o{background:none;color:var(--acc)}
+.stage{flex:0 1 420px;width:min(420px,100%);}
+video{width:100%;height:auto;display:block;border-radius:18px;background:#0b0f20;border:1px solid var(--ln)}
+.cap{font-size:.88rem;color:var(--mute);margin-top:.6rem}
+.src{font-size:.88rem;color:var(--mute);margin-top:2rem}
+</style>
+</head>
+<body>
+<nav aria-label="Piezas del proyecto">
+<a href="01-podcast-el-presupuesto-invisible.html">Podcast: las voces</a>
+<a href="02-video-un-dia-en-la-vida-de-tu-huella.html" aria-current="page">Video: la imagen</a>
+<a href="03-simulador-tu-huella-bajo-control.html">Simulador: el control</a>
+</nav>
+<main>
+<div class="info">
+<p class="lema">Pieza 2 · la imagen</p>
+<h1>Un día en la vida de tu huella</h1>
+<p>Video vertical de 62 segundos que hace visible el presupuesto de carbono que se vacía con cada decisión cotidiana: lo que comes, la energía que usas, lo que compras y cómo viajas.</p>
+<p>
+<a class="btn" href="01-podcast-el-presupuesto-invisible.html#ep1">Escuchar las voces</a>
+<a class="btn o" href="03-simulador-tu-huella-bajo-control.html">Entrar al simulador</a></p>
+<p class="cap">Formato 9:16 (720×1280) para Instagram, TikTok y YouTube Shorts. Subtítulos incorporados en el video.</p>
+<p class="src">Fuente: Global Carbon Project, <em>Global Carbon Budget 2026</em>; datos y testimonios de las piezas 1 y 3.</p>
+</div>
+<div class="stage">
+<video controls playsinline preload="metadata" width="720" height="1280" aria-label="Video animado Un día en la vida de tu huella">
+<source src="medios/video/un-dia-en-la-vida-de-tu-huella-vertical.mp4" type="video/mp4">
+Tu navegador no puede reproducir el video. <a href="medios/video/un-dia-en-la-vida-de-tu-huella-vertical.mp4">Descárgalo aquí</a>.
+</video>
+</div>
+</main>
+</body>
+</html>
