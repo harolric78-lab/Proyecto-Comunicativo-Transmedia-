@@ -1,62 +1,72 @@
-# Plan de Campaña — "¿Decides tú o decide el algoritmo?"
+# Plan de Campaña
+
+## Presentación
+
+"¿Decides tú o decide el algoritmo?" es un proyecto transmedia universitario desarrollado para la asignatura Comunicación en Ciencia de Datos en la Universidad de La Habana. El proyecto aborda la influencia silenciosa de los algoritmos en las decisiones cotidianas de los usuarios de Internet, a través de tres piezas complementarias: un podcast, un video y un simulador web interactivo.
 
 ## Objetivo general
 
-Difundir el proyecto transmedia universitario sobre la influencia de los algoritmos en la vida cotidiana, generando conciencia crítica y participación activa a través de sus tres piezas: podcast, video y simulador web.
+Generar conciencia crítica sobre la influencia de los sistemas de recomendación en las decisiones digitales de los usuarios, ofreciendo una experiencia educativa dividida en tres formatos que permitan emocionar, explicar y experimentar el fenómeno.
+
+## Objetivos específicos
+
+- Difundir el simulador web "¿Qué tan controlado está tu feed?" como herramienta de autodiagnóstico digital.
+- Llevar el podcast "¿Decides tú o decide el algoritmo?" a plataformas de audio para compartir testimonios humanos.
+- Publicar el video "¿Cómo decide Internet lo que ves?" en canales de video para explicar visualmente el mecanismo algorítmico.
+- Alcanzar un público joven universitario interesado en alfabetización digital.
 
 ## Público objetivo
 
-- Estudiantes universitarios (comunicación, diseño, tecnología, sociología)
-- Jóvenes de 16 a 30 años usuarios activos de redes sociales
-- Docentes interesados en alfabetización digital
-- Público general preocupado por la privacidad y el consumo digital
+Estudiantes universitarios de entre 16 y 30 años, docentes interesados en comunicación de datos y público general activo en redes sociales que desee comprender cómo los algoritmos moldean su consumo de información, compras y entretenimiento.
 
-## Estrategia por pieza
+## Mundo narrativo
 
-### Web — Simulador interactivo
-- Lanzamiento como pieza central del proyecto.
-- Difusión vía QR en campus universitario y redes sociales.
-- Llamado a acción: "Descubre tu perfil digital".
-- Métrica: número de usuarios que completan el cuestionario.
+Los algoritmos influyen silenciosamente en lo que vemos, compramos, escuchamos y creemos. El algoritmo actúa como narrador invisible de la vida cotidiana, decidiendo qué contenido aparece primero, qué productos se nos sugieren y qué información refuerza nuestras creencias.
 
-### Podcast — Experiencias humanas
-- Lanzamiento en plataformas de audio y redes.
-- Fragmentos de 60 segundos como reels/tiktoks para dirigir al episodio completo.
-- Métrica: reproducciones y retención de escucha.
+## Mensaje principal
 
-### Video — Explicación visual
-- Lanzamiento en YouTube, Instagram y TikTok.
-- Versiones: video completo (3-4 min) y clips cortos (15-30 s).
-- Métrica: visualizaciones y compartidos.
+No se trata de rechazar la tecnología, sino de recuperar el control consciente sobre nuestras decisiones digitales.
 
-## Cronograma (4 semanas)
+## Estrategia transmedia
 
-| Semana | Acción | Pieza protagonista |
-|--------|--------|-------------------|
-| 1 | Teaser: pregunta gancho en redes ("¿Decides tú o decide el algoritmo?") | Todas |
-| 2 | Lanzamiento del simulador web + video | Web y video |
-| 3 | Lanzamiento del podcast + fragmentos en audio | Podcast |
-| 4 | Cierre: recopilación de resultados y reflexión colectiva | Todas |
+Cada pieza cumple una función distinta e irreemplazable:
+
+| Pieza | Rol en la campaña |
+|-------|-------------------|
+| Podcast | Humaniza el fenómeno mediante testimonios reales y experiencias vividas en audio. |
+| Video | Explica visualmente cómo funcionan los algoritmos de recomendación y las burbujas informativas. |
+| Simulador interactivo | Permite al usuario experimentar el fenómeno mediante un autodiagnóstico personalizado. |
+
+Las tres piezas se enlazan entre sí sin repetir contenido, dirigiendo al usuario de un formato a otro para completar la experiencia.
 
 ## Canales de difusión
 
-- Instagram (reels, stories, carruseles educativos)
-- TikTok (clips cortos del video y testimonios del podcast)
-- YouTube (video completo)
-- Spotify / plataformas de audio (podcast)
-- Campus universitario (cartelería con QR, charlas breves)
+- **YouTube:** publicacion del video completo y clips cortos.
+- **Spotify y plataformas de audio:** distribución del episodio del podcast.
+- **Instagram y TikTok:** difusión de fragmentos, reels y carruseles educativos que dirijan al simulador web.
+- **Sitio web:** alojamiento del simulador interactivo y punto central del proyecto.
 
-## KPIs
+## Cronograma de 4 semanas
 
-- Usuarios únicos en el simulador web
-- Completados del cuestionario de 10 preguntas
-- Reproducciones del podcast y video
-- Compartidos y menciones con hashtag del proyecto
-- Encuesta de percepción post-experiencia
+| Semana | Acción | Pieza protagonista |
+|--------|--------|-------------------|
+| 1 | Lanzamiento teaser con la pregunta gancho "¿Decides tú o decide el algoritmo?" en redes sociales | Todas |
+| 2 | Publicación del simulador web y del video explicativo | Web y video |
+| 3 | Lanzamiento del podcast y fragmentos en plataformas de audio | Podcast |
+| 4 | Cierre de campaña con resultados y reflexión colectiva | Todas |
 
-## Coherencia transmedia
+## Indicadores y métricas
 
-Cada canal dirige al usuario a explorar las otras piezas sin repetir contenido:
-- El web invita a escuchar el podcast y ver el video.
-- El podcast invita a hacerse el diagnóstico en la web.
-- El video invita a vivir la experiencia interactiva.
+- Número de usuarios únicos que acceden al simulador web.
+- Porcentaje de usuarios que completan el cuestionario de 10 preguntas.
+- Reproducciones del podcast en plataformas de audio.
+- Visualizaciones del video en YouTube y redes sociales.
+- Compartidos y menciones con el hashtag del proyecto.
+
+## Resultados esperados
+
+Mayor conciencia crítica en el público objetivo sobre el papel de los algoritmos en sus decisiones digitales, medido a través de la interacción con el simulador y el alcance de las piezas en redes sociales.
+
+## Conclusiones
+
+La campaña combina emoción (podcast), explicación (video) y participación (web) para llevar el mensaje del proyecto a diferentes tipos de público, maximizando el impacto sin repetir contenido entre piezas.
