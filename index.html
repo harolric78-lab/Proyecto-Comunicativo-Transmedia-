@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>¿Qué tan controlado está tu feed? | Proyecto Transmedia</title>
-  <meta name="description" content="Descubre cuánto influyen los algoritmos en tus decisiones digitales. Simulador interactivo del proyecto transmedia '¿Decides tú o decide el algoritmo?'."/>
+  <title>¿Decides tú o decide el algoritmo? | Proyecto Transmedia</title>
+  <meta name="description" content="Descubre cuánto influyen los algoritmos en tus decisiones digitales. Simulador interactivo del proyecto transmedia universitario."/>
   <meta name="theme-color" content="#050508"/>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,29 +15,23 @@
       --bg: #050508;
       --bg-secondary: #0a0a12;
       --card: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(255, 255, 255, 0.1);
       --electric-blue: #00f3ff;
-      --electric-blue-dim: rgba(0, 243, 255, 0.15);
       --purple: #a855f7;
-      --purple-dim: rgba(168, 85, 247, 0.15);
       --magenta: #d946ef;
       --white: #ffffff;
       --off-white: #e2e8f0;
       --muted: #94a3b8;
-      --glass-border: rgba(255, 255, 255, 0.1);
-      --glow-blue: 0 0 20px rgba(0, 243, 255, 0.35), 0 0 40px rgba(0, 243, 255, 0.15);
-      --glow-purple: 0 0 20px rgba(168, 85, 247, 0.35), 0 0 40px rgba(168, 85, 247, 0.15);
-      --radius: 18px;
+      --radius: 20px;
       --transition: 500ms cubic-bezier(0.23, 1, 0.32, 1);
-      --transition-fast: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: 250ms cubic-bezier(0.16, 1, 0.3, 1);
       --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --shadow-glow: 0 0 30px rgba(0, 243, 255, 0.15), 0 0 60px rgba(168, 85, 247, 0.1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
+    html { scroll-behavior: smooth; font-size: 16px; }
 
     body {
       background: var(--bg);
@@ -47,7 +41,6 @@
       overflow-x: hidden;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -68,6 +61,55 @@
       pointer-events: none;
     }
 
+    /* ======================== NAV ======================== */
+    .top-bar {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      z-index: 100;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 5, 8, 0.7);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 900;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .logo-mark {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--electric-blue), var(--purple));
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+      display: grid; place-items: center;
+      font-size: 0.9rem;
+    }
+
+    .logo span { color: var(--electric-blue); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a:hover { color: var(--electric-blue); }
+
     /* ======================== LAYOUT ======================== */
     .app {
       position: relative;
@@ -78,77 +120,27 @@
       flex-direction: column;
     }
 
-    .screen {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 400ms ease, transform 400ms ease;
-    }
-
-    .screen.active {
-      display: flex;
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .screen.exit {
-      opacity: 0;
-      pointer-events: none;
+    section {
+      position: relative;
+      width: 100%;
+      padding: 6rem 1rem 4rem;
     }
 
     .container {
       width: 100%;
-      max-width: 720px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ======================== HERO ======================== */
+    .hero {
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
+      justify-content: center;
       align-items: center;
-      gap: 2rem;
-    }
-
-    /* ======================== NAV ======================== */
-    .top-bar {
-      position: fixed;
-      top: 0; left: 0; width: 100%;
-      z-index: 100;
-      padding: 1.1rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      backdrop-filter: blur(14px);
-      background: rgba(5, 5, 8, 0.7);
-      border-bottom: 1px solid var(--glass-border);
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-weight: 900;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
-      color: var(--white);
-    }
-
-    .logo-mark {
-      width: 30px; height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--electric-blue), var(--purple));
-      box-shadow: var(--glow-blue);
-      display: grid; place-items: center;
-      font-size: 0.95rem;
-    }
-
-    .logo span:last-child { color: var(--electric-blue); }
-
-    /* ======================== HERO (PANTALLA 1) ======================== */
-    .hero {
       text-align: center;
-      max-width: 640px;
+      padding: 8rem 1rem 4rem;
     }
 
     .hero-kicker {
@@ -157,7 +149,7 @@
       gap: 0.5rem;
       padding: 0.4rem 1rem;
       border-radius: 999px;
-      background: var(--electric-blue-dim);
+      background: rgba(0, 243, 255, 0.1);
       border: 1px solid rgba(0, 243, 255, 0.25);
       color: var(--electric-blue);
       font-size: 0.75rem;
@@ -165,14 +157,14 @@
       text-transform: uppercase;
       letter-spacing: 0.14em;
       margin-bottom: 1.5rem;
-      box-shadow: var(--glow-blue);
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
       animation: pulse-glow 3s ease-in-out infinite;
     }
 
     .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--electric-blue); box-shadow: 0 0 8px var(--electric-blue); }
 
     .hero h1 {
-      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-size: clamp(2.2rem, 7vw, 3.8rem);
       font-weight: 900;
       line-height: 1.05;
       color: var(--white);
@@ -188,87 +180,158 @@
     }
 
     .hero p {
-      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-size: clamp(1rem, 2vw, 1.3rem);
       color: var(--muted);
       margin-bottom: 2.5rem;
       line-height: 1.7;
+      max-width: 640px;
       animation: fade-up 0.8s var(--transition) 0.15s both;
-    }
-
-    .hero-visual {
-      margin-top: 2rem;
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      animation: fade-up 0.8s var(--transition) 0.3s both;
-    }
-
-    .screen-chip {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.75rem 1.25rem;
-      border-radius: 12px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--glass-border);
-      color: var(--off-white);
-      font-size: 0.85rem;
-      font-weight: 700;
-      box-shadow: var(--glow-purple);
-      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-    }
-
-    .screen-chip:hover { transform: translateY(-2px); box-shadow: var(--glow-blue); border-color: var(--electric-blue); }
-
-    .chip-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--electric-blue);
-      box-shadow: 0 0 10px var(--electric-blue);
-      animation: blink 1.5s infinite;
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
       gap: 0.75rem;
-      padding: 1.2rem 2.75rem;
+      padding: 1.25rem 2.75rem;
       border-radius: 16px;
       background: linear-gradient(135deg, var(--electric-blue), var(--purple));
       color: var(--bg);
       font-size: 1.15rem;
       font-weight: 900;
       letter-spacing: -0.01em;
-      box-shadow: var(--glow-blue), var(--glow-purple);
-      animation: fade-up 0.8s var(--transition) 0.45s both;
+      box-shadow: 0 0 30px rgba(0, 243, 255, 0.35), 0 0 50px rgba(168, 85, 247, 0.25);
+      animation: fade-up 0.8s var(--transition) 0.3s both;
       position: relative;
       overflow: hidden;
+      transition: transform var(--transition-fast), filter var(--transition-fast);
     }
-
-    .btn-primary::before {
-      content: '';
-      position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-      transition: 0.7s;
-    }
-
-    .btn-primary:hover::before { left: 100%; }
 
     .btn-primary:hover {
       transform: translateY(-3px);
       filter: brightness(1.15);
-      box-shadow: 0 0 35px rgba(0, 243, 255, 0.5), 0 0 60px rgba(168, 85, 247, 0.35);
     }
 
     .btn-primary:active { transform: translateY(0); }
 
-    /* ======================== QUIZ (PANTALLA 2) ======================== */
+    /* ======================== INTRO ======================== */
+    .intro {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header h2 .gradient {
+      background: linear-gradient(135deg, var(--electric-blue), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      backdrop-filter: blur(16px);
+      transition: all var(--transition-fast);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: var(--electric-blue);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      background: rgba(0, 243, 255, 0.1);
+      color: var(--electric-blue);
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+    }
+
+    .card h3 {
+      color: var(--white);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ======================== SIMULATOR ======================== */
+    .simulator {
+      background: var(--bg);
+    }
+
+    .sim-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .sim-header h2 {
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .sim-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .quiz-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
     .quiz-header {
-      width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 1rem;
-      animation: fade-up 0.5s var(--transition-fast) both;
     }
 
     .question-num {
@@ -277,7 +340,6 @@
       text-transform: uppercase;
       letter-spacing: 0.16em;
       color: var(--electric-blue);
-      display: block;
     }
 
     .progress-wrap {
@@ -286,7 +348,8 @@
       background: rgba(255,255,255,0.05);
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid var(--glass-border);
+      border: 1px solid var(--card-border);
+      margin-bottom: 2rem;
     }
 
     .progress-bar {
@@ -295,22 +358,12 @@
       background: linear-gradient(90deg, var(--electric-blue), var(--purple));
       border-radius: 999px;
       transition: width 0.7s var(--transition);
-      box-shadow: var(--glow-blue);
-      position: relative;
-    }
-
-    .progress-bar::after {
-      content: '';
-      position: absolute; top: 0; right: 0; width: 4px; height: 100%;
-      background: rgba(255,255,255,0.7);
-      border-radius: 999px;
-      box-shadow: 0 0 12px var(--electric-blue);
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
     }
 
     .quiz-card {
-      width: 100%;
       background: var(--bg-secondary);
-      border: 1px solid var(--glass-border);
+      border: 1px solid var(--card-border);
       border-radius: var(--radius);
       padding: 2.5rem 2rem;
       backdrop-filter: blur(20px);
@@ -320,17 +373,10 @@
       animation: fade-up 0.6s var(--transition) both;
     }
 
-    .quiz-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--electric-blue), transparent);
-      opacity: 0.6;
-    }
-
     .quiz-card.exit { animation: slide-out 0.4s var(--transition-fast) forwards; }
 
     .quiz-question {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 900;
       color: var(--white);
       line-height: 1.35;
@@ -364,7 +410,7 @@
       background: rgba(255,255,255,0.07);
       border-color: rgba(0, 243, 255, 0.35);
       transform: translateX(6px);
-      box-shadow: var(--glow-blue);
+      box-shadow: var(--shadow-glow);
     }
 
     .option.selected {
@@ -406,7 +452,7 @@
       color: var(--bg);
       font-weight: 800;
       font-size: 1rem;
-      box-shadow: var(--glow-blue);
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
       opacity: 0.45;
       pointer-events: none;
       transition: all var(--transition-fast);
@@ -419,7 +465,6 @@
 
     .btn-next.ready:hover {
       transform: translateY(-2px);
-      filter: brightness(1.15);
       box-shadow: 0 0 35px rgba(0, 243, 255, 0.5);
     }
 
@@ -429,102 +474,12 @@
       font-weight: 600;
     }
 
-    /* ======================== ANALYSIS (PANTALLA 3) ======================== */
-    .analysis {
-      text-align: center;
-      max-width: 600px;
-    }
-
-    .analysis h2 {
-      font-size: clamp(1.75rem, 5vw, 2.5rem);
-      font-weight: 900;
-      color: var(--white);
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.02em;
-      animation: fade-up 0.6s var(--transition) both;
-    }
-
-    .analysis p {
-      color: var(--muted);
-      font-size: 1.1rem;
-      margin-bottom: 2.5rem;
-      animation: fade-up 0.6s var(--transition) 0.15s both;
-    }
-
-    .scanner {
-      width: 100%;
-      height: 240px;
-      border-radius: 22px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--glass-border);
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 2rem;
-      box-shadow: inset 0 0 50px rgba(0, 243, 255, 0.06);
-      animation: fade-up 0.6s var(--transition) 0.3s both;
-    }
-
-    .scan-line {
-      position: absolute; left: 0; right: 0; height: 3px;
-      background: var(--electric-blue);
-      box-shadow: 0 0 15px var(--electric-blue), 0 0 35px var(--purple);
-      top: 0;
-      animation: scan 2.2s ease-in-out infinite;
-    }
-
-    .scan-blocks {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      display: flex; flex-wrap: wrap; gap: 5px;
-      padding: 10px;
-      opacity: 0.35;
-    }
-
-    .scan-block {
-      width: 16px; height: 16px;
-      background: rgba(0, 243, 255, 0.25);
-      border-radius: 4px;
-      opacity: 0.3;
-      animation: block-pulse 1.4s ease-in-out infinite;
-    }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-top: 1.5rem;
-      animation: fade-up 0.6s var(--transition) 0.45s both;
-    }
-
-    .metric {
-      background: var(--card);
-      border: 1px solid var(--glass-border);
-      border-radius: 16px;
-      padding: 1.25rem;
-      text-align: center;
-    }
-
-    .metric .label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 0.5rem;
-      font-weight: 700;
-    }
-
-    .metric .value {
-      font-size: 1.9rem;
-      font-weight: 900;
-      color: var(--electric-blue);
-      display: block;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* ======================== RESULT (PANTALLA 4) ======================== */
+    /* ======================== RESULT ======================== */
     .result {
       text-align: center;
       max-width: 660px;
+      margin: 0 auto;
+      padding: 4rem 1rem;
     }
 
     .result h2 {
@@ -533,7 +488,6 @@
       color: var(--white);
       margin-bottom: 0.5rem;
       letter-spacing: -0.02em;
-      animation: fade-up 0.6s var(--transition) both;
     }
 
     .result h2 .gradient {
@@ -546,12 +500,11 @@
       color: var(--muted);
       font-size: 1.1rem;
       margin-bottom: 2rem;
-      animation: fade-up 0.6s var(--transition) 0.15s both;
     }
 
     .profile-card {
       background: var(--bg-secondary);
-      border: 1px solid var(--glass-border);
+      border: 1px solid var(--card-border);
       border-radius: 26px;
       padding: 3rem 2rem;
       backdrop-filter: blur(24px);
@@ -564,7 +517,7 @@
     .profile-card::after {
       content: '';
       position: absolute; top: -40%; left: -40%; width: 180%; height: 180%;
-      background: conic-gradient(from 0deg, transparent, var(--electric-blue-dim), var(--purple-dim), transparent);
+      background: conic-gradient(from 0deg, transparent, rgba(0,243,255,0.1), rgba(168,85,247,0.1), transparent);
       animation: rotate-bg 12s linear infinite;
       pointer-events: none;
       opacity: 0.35;
@@ -576,8 +529,8 @@
       display: grid; place-items: center;
       margin: 0 auto 1.75rem;
       font-size: 3rem;
-      box-shadow: var(--glow-purple);
-      border: 1px solid var(--glass-border);
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.3);
+      border: 1px solid var(--card-border);
       background: rgba(168, 85, 247, 0.12);
     }
 
@@ -630,7 +583,7 @@
 
     .infill-number {
       font-size: 2rem; font-weight: 900; color: var(--white); line-height: 1;
-      text-shadow: var(--glow-blue);
+      text-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
     }
 
     .infill-label {
@@ -647,54 +600,25 @@
       color: var(--bg);
       font-weight: 900;
       font-size: 1.05rem;
-      box-shadow: var(--glow-blue);
+      box-shadow: 0 0 30px rgba(0, 243, 255, 0.35);
       transition: all var(--transition-fast);
     }
 
-    .btn-cta:hover { transform: translateY(-3px); filter: brightness(1.15); box-shadow: 0 0 35px rgba(0,243,255,0.55); }
-
-    /* ======================== REFLECTION (PANTALLA 5) ======================== */
-    .reflection {
-      max-width: 720px;
-      width: 100%;
-    }
-
-    .reflection h2 {
-      font-size: clamp(1.75rem, 5vw, 2.5rem);
-      font-weight: 900;
-      color: var(--white);
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.02em;
-    }
-
-    .reflection h2 .gradient {
-      background: linear-gradient(135deg, var(--electric-blue), var(--purple));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .reflection .lead {
-      font-size: 1.25rem;
-      color: var(--off-white);
-      margin-bottom: 2.5rem;
-      line-height: 1.75;
-      padding: 1.5rem 1.75rem;
-      border-left: 4px solid var(--electric-blue);
-      background: rgba(0, 243, 255, 0.06);
-      border-radius: 0 14px 14px 0;
-    }
+    .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 0 35px rgba(0,243,255,0.55); }
 
     .tips-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.25rem;
+      max-width: 700px;
+      margin: 3rem auto 0;
     }
 
     .tip-card {
       display: flex;
       gap: 1rem;
       background: var(--card);
-      border: 1px solid var(--glass-border);
+      border: 1px solid var(--card-border);
       border-radius: 18px;
       padding: 1.5rem;
       transition: all var(--transition-fast);
@@ -703,7 +627,7 @@
     .tip-card:hover {
       border-color: var(--electric-blue);
       transform: translateY(-4px);
-      box-shadow: var(--glow-blue);
+      box-shadow: var(--shadow-glow);
     }
 
     .tip-icon {
@@ -712,9 +636,9 @@
       display: grid; place-items: center;
       font-size: 1.75rem;
       flex-shrink: 0;
-      background: var(--electric-blue-dim);
+      background: rgba(0, 243, 255, 0.1);
       color: var(--electric-blue);
-      box-shadow: var(--glow-blue);
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
     }
 
     .tip-content h4 {
@@ -737,7 +661,7 @@
       background: linear-gradient(135deg, var(--electric-blue), var(--purple));
       color: var(--bg);
       font-weight: 900;
-      box-shadow: var(--glow-blue);
+      box-shadow: 0 0 30px rgba(0, 243, 255, 0.35);
       transition: all var(--transition-fast);
     }
 
@@ -746,56 +670,32 @@
     /* ======================== TRANSMEDIA ======================== */
     .transmedia {
       background: var(--bg-secondary);
-      border-top: 1px solid var(--glass-border);
-      padding: 3.5rem 1rem 2rem;
-    }
-
-    .transmedia-inner {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    .transmedia h2 {
-      text-align: center;
-      font-size: 1.6rem;
-      font-weight: 900;
-      color: var(--white);
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.02em;
-    }
-
-    .transmedia h2 .gradient {
-      background: linear-gradient(135deg, var(--electric-blue), var(--purple));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .transmedia p {
-      text-align: center;
-      color: var(--muted);
-      margin-bottom: 2.5rem;
-      font-size: 1rem;
+      border-top: 1px solid var(--card-border);
+      padding: 4rem 1rem 3rem;
     }
 
     .transmedia-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
     }
 
     .tm-card {
       display: flex;
       background: var(--card);
-      border: 1px solid var(--glass-border);
+      border: 1px solid var(--card-border);
       border-radius: 22px;
       padding: 2rem;
       transition: all var(--transition-fast);
+      align-items: flex-start;
     }
 
     .tm-card:hover {
       border-color: var(--electric-blue);
       transform: translateY(-5px);
-      box-shadow: var(--glow-blue);
+      box-shadow: var(--shadow-glow);
     }
 
     .tm-emoji {
@@ -835,7 +735,7 @@
     .tm-btn:hover {
       background: var(--electric-blue);
       color: var(--bg);
-      box-shadow: var(--glow-blue);
+      box-shadow: 0 0 25px rgba(0, 243, 255, 0.4);
     }
 
     /* ======================== FOOTER ======================== */
@@ -844,7 +744,7 @@
       padding: 2rem;
       color: var(--muted);
       font-size: 0.78rem;
-      border-top: 1px solid var(--glass-border);
+      border-top: 1px solid var(--card-border);
       letter-spacing: 0.02em;
     }
 
@@ -858,25 +758,9 @@
       to { opacity: 0; transform: translateX(-30px); }
     }
 
-    @keyframes scan {
-      0% { top: 0%; }
-      50% { top: 100%; }
-      100% { top: 0%; }
-    }
-
-    @keyframes block-pulse {
-      0%, 100% { opacity: 0.3; transform: scale(1); }
-      50% { opacity: 0.7; transform: scale(1.35); }
-    }
-
     @keyframes rotate-bg {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
     }
 
     @keyframes pulse-glow {
@@ -884,29 +768,16 @@
       50% { box-shadow: 0 0 30px rgba(0, 243, 255, 0.75); }
     }
 
-    @keyframes count-up {
-      from { transform: scale(0.9); opacity: 0.8; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    /* ======================== UTILITIES ======================== */
-    .hidden { display: none !important; }
-
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
-    }
-
     /* Responsive */
     @media (max-width: 640px) {
-      .transmedia-grid { grid-template-columns: 1fr; }
-      .metrics { grid-template-columns: 1fr; gap: 1rem; }
-      .top-bar { padding: 1rem 1rem; }
+      .nav-links { display: none; }
+      .hero { padding: 6rem 1rem 2rem; }
+      section { padding: 4rem 1rem 3rem; }
       .quiz-card { padding: 1.75rem 1.25rem; }
       .profile-card { padding: 2rem 1.5rem; }
-      .hero h1 { font-size: 2rem; }
       .tm-card { padding: 1.5rem; gap: 1rem; }
       .tm-emoji { font-size: 2.5rem; margin-right: 1rem; }
+      .cards-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 480px) {
@@ -931,65 +802,73 @@
         <div class="logo-mark">A</div>
         <span>FEED<span style="color:var(--electric-blue)">CTRL</span></span>
       </div>
+      <div class="nav-links">
+        <a href="#intro">Introducción</a>
+        <a href="#simulator">Simulador</a>
+        <a href="#transmedia">Transmedia</a>
+      </div>
     </nav>
 
-    <!-- PANTALLA 1: HERO -->
-    <section id="screen-hero" class="screen active">
-      <div class="container">
-        <div class="hero-kicker"><div class="dot"></div>Experiencia interactiva</div>
-        <h1>¿Qué tan controlado está tu <span class="gradient">feed?</span></h1>
-        <p>Descubre cuánto influyen los algoritmos en tus decisiones digitales.</p>
-        <button class="btn-primary" id="btn-start">Comenzar análisis <span>▶</span></button>
-        <div class="hero-visual">
-          <div class="screen-chip"><div class="chip-dot"></div>Datos en tiempo real</div>
-          <div class="screen-chip"><div class="chip-dot"></div>Escaneo IA</div>
-        </div>
-      </div>
+    <!-- SECCIÓN 1: HERO -->
+    <section id="hero" class="hero">
+      <div class="hero-kicker"><div class="dot"></div>Experiencia interactiva</div>
+      <h1>¿Decides tú o decide el <span class="gradient">algoritmo?</span></h1>
+      <p>Descubre cuánto influyen los algoritmos en tus decisiones digitales.</p>
+      <button class="btn-primary" id="btn-start">Comenzar experiencia <span>▶</span></button>
     </section>
 
-    <!-- PANTALLA 2: CUESTIONARIO -->
-    <section id="screen-quiz" class="screen">
+    <!-- SECCIÓN 2: INTRODUCCIÓN VISUAL -->
+    <section id="intro" class="intro">
       <div class="container">
-        <div class="quiz-header">
-          <span class="question-num" id="quiz-num">Pregunta <span id="q-current">1</span> de <span id="q-total">10</span></span>
-          <div class="quiz-hint" id="quiz-hint">Selecciona una respuesta para continuar</div>
+        <div class="section-header">
+          <h2>Entendiendo el<span class="gradient">fenómeno</span></h2>
+          <p>Los algoritmos de recomendación analizan tu comportamiento para decidir qué contenido ves, qué compras y qué crees.</p>
         </div>
-        <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
-
-        <div class="quiz-card" id="quiz-card">
-          <h2 class="quiz-question" id="quiz-question">¿Cuánto tiempo pasas al día en redes sociales?</h2>
-          <div class="options" id="quiz-options"></div>
-        </div>
-
-        <div class="quiz-footer">
-          <button class="btn-next" id="btn-next" disabled>Siguiente <span>▶</span></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- PANTALLA 3: ANALISIS -->
-    <section id="screen-analysis" class="screen">
-      <div class="container">
-        <div class="analysis">
-          <h2>Analizando tu comportamiento<span class="gradient">digital</span>...</h2>
-          <p>Procesando señales de algoritmo y patrones de consumo</p>
-          <div class="scanner">
-            <div class="scan-line"></div>
-            <div class="scan-blocks" id="scan-blocks"></div>
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Qué son los algoritmos</h3>
+            <p>Sistemas automatizados que procesan grandes volúmenes de datos para predecir tus preferencias y personalizar tu experiencia digital.</p>
           </div>
-          <div class="metrics">
-            <div class="metric"><span class="label">Patrón de scroll</span><span class="value" id="m-scroll">--</span></div>
-            <div class="metric"><span class="label">Interés detectado</span><span class="value" id="m-interest">--</span></div>
-            <div class="metric"><span class="label">Tiempo en feed</span><span class="value" id="m-feed">--</span></div>
+          <div class="card">
+            <div class="card-icon">🔍</div>
+            <h3>Datos que utilizan</h3>
+            <p>Clics, tiempo de permanencia, búsquedas, interacciones, compras y ubicación. Cada acción se convierte en datos valiosos.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">👤</div>
+            <h3>Construcción de perfiles</h3>
+            <p>A partir de tu comportamiento, se crea un perfil digital que determina qué anuncios, noticias y contenido te muestran.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PANTALLA 4: RESULTADO -->
-    <section id="screen-result" class="screen">
+    <!-- SECCIÓN 3: SIMULADOR -->
+    <section id="simulator" class="simulator">
       <div class="container">
-        <div class="result">
+        <div class="sim-header">
+          <h2>Simulador<span class="gradient">interactivo</span></h2>
+          <p>Responde 10 preguntas sobre tus hábitos digitales y descubre tu perfil de influencia algorítmica.</p>
+        </div>
+        <div class="quiz-wrap">
+          <div class="quiz-header">
+            <span class="question-num" id="quiz-num">Pregunta <span id="q-current">1</span> de <span id="q-total">10</span></span>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+          <div class="quiz-card" id="quiz-card">
+            <h2 class="quiz-question" id="quiz-question">¿Cuánto tiempo pasas al día en redes sociales?</h2>
+            <div class="options" id="quiz-options"></div>
+          </div>
+
+          <div class="quiz-footer">
+            <button class="btn-next" id="btn-next" disabled>Siguiente <span>▶</span></button>
+          </div>
+        </div>
+
+        <!-- Resultado (oculto por defecto) -->
+        <div class="result hidden" id="result-view">
           <h2>Tu perfil digital<span class="gradient">: <span id="profile-name"></span></span></h2>
           <div class="subtitle" id="profile-subtitle"></div>
           <div class="profile-card">
@@ -1006,43 +885,50 @@
               </div>
             </div>
           </div>
-          <button class="btn-cta" id="btn-to-reflection">Ver reflexión <span>▶</span></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- PANTALLA 5: REFLEXION -->
-    <section id="screen-reflection" class="screen">
-      <div class="container">
-        <div class="reflection">
-          <h2>Reflexión<span class="gradient">personalizada</span></h2>
-          <div class="lead" id="reflection-lead"></div>
           <div class="tips-grid" id="tips-grid"></div>
           <button class="btn-restart" id="btn-restart">Volver a empezar <span>↻</span></button>
         </div>
       </div>
     </section>
 
-    <!-- INTEGRACION TRANSMEDIA -->
-    <section class="transmedia">
-      <div class="transmedia-inner">
-        <h2>Continúa la<span class="gradient">experiencia</span></h2>
-        <p>Expande el proyecto en otros formatos</p>
+    <!-- SECCIÓN 4: TRANSMEDIA -->
+    <section id="transmedia" class="transmedia">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 2.5rem;">
+          <h2>Continúa la<span class="gradient">experiencia</span></h2>
+          <p>Expande el proyecto en otros formatos y documentos oficiales.</p>
+        </div>
         <div class="transmedia-grid">
           <article class="tm-card">
             <div class="tm-emoji">🎙</div>
             <div class="tm-content">
               <h3>Podcast</h3>
-              <p>Escucha historias reales sobre cómo los algoritmos influyen en nuestra vida cotidiana.</p>
+              <p>Historias y experiencias reales sobre la influencia de los algoritmos en la vida cotidiana.</p>
               <a href="Podcast/¿Decides_tú_o_decide_el_algoritmo_ (1).m4a" class="tm-btn" target="_blank" rel="noopener">Escuchar podcast <span>▶</span></a>
             </div>
           </article>
           <article class="tm-card">
             <div class="tm-emoji">🎬</div>
             <div class="tm-content">
-              <h3>Video</h3>
-              <p>Descubre visualmente cómo se construyen las recomendaciones y las burbujas informativas.</p>
+              <h3>Narradores Invisibles</h3>
+              <p>Explicación visual de cómo funcionan los algoritmos de recomendación y las burbujas informativas.</p>
               <a href="Video/Narradores_Invisibles.mp4" class="tm-btn" target="_blank" rel="noopener">Ver video <span>▶</span></a>
+            </div>
+          </article>
+          <article class="tm-card">
+            <div class="tm-emoji">📄</div>
+            <div class="tm-content">
+              <h3>Plan de campaña</h3>
+              <p>Estrategia de difusión y lanzamiento del proyecto transmedia universitario.</p>
+              <a href="docs/plan_campana.pdf" class="tm-btn" target="_blank" rel="noopener">Leer documento <span>▶</span></a>
+            </div>
+          </article>
+          <article class="tm-card">
+            <div class="tm-emoji">📋</div>
+            <div class="tm-content">
+              <h3>Reporte crítico</h3>
+              <p>Análisis, fortalezas, debilidades y aprendizajes del desarrollo del proyecto.</p>
+              <a href="docs/reporte_critico.pdf" class="tm-btn" target="_blank" rel="noopener">Leer reporte <span>▶</span></a>
             </div>
           </article>
         </div>
@@ -1235,14 +1121,6 @@
     };
 
     /* ======================== DOM ELEMENTS ======================== */
-    const screens = {
-      hero: document.getElementById('screen-hero'),
-      quiz: document.getElementById('screen-quiz'),
-      analysis: document.getElementById('screen-analysis'),
-      result: document.getElementById('screen-result'),
-      reflection: document.getElementById('screen-reflection')
-    };
-
     const elQCurrent = document.getElementById('q-current');
     const elQTotal = document.getElementById('q-total');
     const elProgress = document.getElementById('progress-bar');
@@ -1250,23 +1128,15 @@
     const elQuizOptions = document.getElementById('quiz-options');
     const elBtnNext = document.getElementById('btn-next');
     const elBtnStart = document.getElementById('btn-start');
-    const elBtnToReflection = document.getElementById('btn-to-reflection');
     const elBtnRestart = document.getElementById('btn-restart');
+    const elQuizCard = document.getElementById('quiz-card');
+    const elResultView = document.getElementById('result-view');
 
     elQTotal.textContent = questions.length;
 
     /* ======================== NAVIGATION ======================== */
-    function showScreen(id) {
-      Object.values(screens).forEach(s => {
-        s.classList.remove('active');
-        s.classList.remove('exit');
-      });
-      const target = screens[id];
-      if (target) target.classList.add('active');
-    }
-
     elBtnStart.addEventListener('click', () => {
-      showScreen('quiz');
+      document.getElementById('simulator').scrollIntoView({ behavior: 'smooth' });
       renderQuestion();
     });
 
@@ -1303,10 +1173,9 @@
 
     elBtnNext.addEventListener('click', () => {
       if (state.current < questions.length - 1) {
-        const card = document.getElementById('quiz-card');
-        card.classList.add('exit');
+        elQuizCard.classList.add('exit');
         setTimeout(() => {
-          card.classList.remove('exit');
+          elQuizCard.classList.remove('exit');
           state.current++;
           renderQuestion();
         }, 400);
@@ -1326,58 +1195,34 @@
       const max = questions.length * 3;
       const pct = Math.round((score / max) * 100);
 
-      showScreen('analysis');
-
-      const metrics = [
-        { id: 'm-scroll', to: Math.floor(Math.random()*35)+45, suffix: '%' },
-        { id: 'm-interest', to: Math.floor(Math.random()*40)+35, suffix: '%' },
-        { id: 'm-feed', to: Math.floor(Math.random()*45)+25, suffix: '%' }
-      ];
-      metrics.forEach(m => {
-        const el = document.getElementById(m.id);
-        animateValue(el, 0, m.to, 1400, m.suffix);
-      });
-
-      setTimeout(() => {
-        showResult(pct, score);
-      }, 3000);
+      showResult(pct, score);
     }
 
-    function animateValue(el, start, end, duration, suffix) {
-      let startTime = null;
-      function step(timestamp) {
-        if (!startTime) startTime = timestamp;
-        const progress = Math.min((timestamp - startTime) / duration, 1);
-        const val = Math.floor(progress * (end - start) + start);
-        el.textContent = val + suffix;
-        if (progress < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-
-    /* ======================== RESULT ======================== */
     function showResult(pct, score) {
       let profile, title, desc, icon, tipKey;
 
       if (pct <= 33) {
         profile = 'EXPLORADOR DIGITAL';
         title = 'Explorador Digital';
-        desc = 'Mantienes un alto grado de control sobre tu experiencia digital. Buscas activamente lo que te interesa y no te dejas llevar ciegamente por lo que el algoritmo te sirve. Eres consciente de que las recomendaciones existen, pero eliges con intención.';
+        desc = 'Mantienes un alto grado de control sobre tu experiencia digital. Buscas activamente lo que te interesa y no te dejas llevar ciegamente por lo que el algoritmo te sirve.';
         icon = '🧭';
         tipKey = 'explorer';
       } else if (pct <= 66) {
         profile = 'USUARIO INFLUENCIADO';
         title = 'Usuario Influenciado';
-        desc = 'Los algoritmos participan activamente en tus decisiones online. Tienes momentos de autonomía, pero las recomendaciones moldean gran parte de lo que ves, escuchas y compras. Estás en el punto medio: consciente, pero aún influenciable.';
+        desc = 'Los algoritmos participan activamente en tus decisiones online. Tienes momentos de autonomía, pero las recomendaciones moldean gran parte de lo que ves, escuchas y compras.';
         icon = '📱';
         tipKey = 'influenced';
       } else {
         profile = 'DEPENDIENTE DEL FEED';
         title = 'Dependiente del Feed';
-        desc = 'La mayoría de tu consumo digital está guiado por sistemas de recomendación. El algoritmo decide gran parte de tu atención, tus compras e incluso lo que crees. Es momento de recuperar el control y romper con las burbujas informativas.';
+        desc = 'La mayoría de tu consumo digital está guiado por sistemas de recomendación. El algoritmo decide gran parte de tu atención, tus compras e incluso lo que crees.';
         icon = '🔗';
         tipKey = 'dependent';
       }
+
+      elQuizCard.style.display = 'none';
+      elResultView.classList.remove('hidden');
 
       document.getElementById('profile-name').textContent = profile;
       document.getElementById('profile-subtitle').textContent = "Resultado basado en tus respuestas al cuestionario.";
@@ -1388,26 +1233,25 @@
       document.getElementById('influence-ring').style.setProperty('--ring-deg', (pct * 3.6) + 'deg');
 
       const leadMap = {
-        explorer: "Tu perfil muestra que mantienes una postura crítica frente a las recomendaciones automáticas. Tienes el control, pero siempre puedes afinar tu relación con la tecnología.",
-        influenced: "Tu perfil muestra que las recomendaciones tienen un impacto considerable en tu comportamiento digital. Estás en el punto medio: consciente, pero aún influenciable.",
-        dependent: "Tu perfil muestra que el algoritmo guía gran parte de tu consumo digital. Es momento de recuperar el control y romper con las burbujas informativas."
+        explorer: "Mantienes una postura crítica frente a las recomendaciones automáticas. Tienes el control.",
+        influenced: "Las recomendaciones tienen un impacto considerable en tu comportamiento digital. Estás en el punto medio.",
+        dependent: "El algoritmo guía gran parte de tu consumo digital. Es momento de recuperar el control."
       };
-      document.getElementById('reflection-lead').textContent = leadMap[tipKey];
 
       const tipsMap = {
         explorer: [
           { h: "Mantén la búsqueda activa", p: "Sigue eligiendo qué consumir en lugar de esperar a que el feed lo decida por ti." },
-          { h: "Diversifica tus fuentes", p: "No te limites a una sola plataforma o recomendación; busca perspectivas distintas." }
+          { h: "Diversifica tus fuentes", p: "No te limites a una sola plataforma; busca perspectivas distintas." }
         ],
         influenced: [
-          { h: "Limpia tu historial de sugerencias", p: "En plataformas como YouTube o Spotify, borra periódicamente el historial de recomendaciones para reiniciar el algoritmo." },
-          { h: "Establece horarios de consumo", p: "Define cuándo y cuánto tiempo pasas en redes para evitar el scroll infinito y recuperar el control de tu tiempo." },
-          { h: "Busca antes de comprar", p: "Compara opiniones externas antes de comprar algo que te apareció como anuncio o sugerencia." }
+          { h: "Limpia tu historial de sugerencias", p: "Borra periódicamente el historial de recomendaciones para reiniciar el algoritmo." },
+          { h: "Establece horarios de consumo", p: "Define cuándo y cuánto tiempo pasas en redes para evitar el scroll infinito." },
+          { h: "Busca antes de comprar", p: "Compara opiniones externas antes de comprar algo que te apareció como anuncio." }
         ],
         dependent: [
-          { h: "Rastrea tu tiempo de pantalla", p: "Usa herramientas de bienestar digital para ver exactamente cuánto tiempo pasas en cada aplicación." },
-          { h: "Rompe la burbuja informativa", p: "Sigue fuentes con las que no estás de acuerdo para ampliar tu perspectiva y escapar del eco algorítmico." },
-          { h: "Desactiva notificaciones no esenciales", p: "Reduce los estímulos que te atraen de vuelta al feed constantemente y recupera tu atención." }
+          { h: "Rastrea tu tiempo de pantalla", p: "Usa herramientas de bienestar digital para ver cuánto tiempo pasas en cada aplicación." },
+          { h: "Rompe la burbuja informativa", p: "Sigue fuentes con las que no estás de acuerdo para ampliar tu perspectiva." },
+          { h: "Desactiva notificaciones no esenciales", p: "Reduce los estímulos que te atraen de vuelta al feed constantemente." }
         ]
       };
 
@@ -1422,18 +1266,19 @@
         </div>
       `).join('');
 
-      showScreen('result');
+      elResultView.scrollIntoView({ behavior: 'smooth' });
     }
-
-    elBtnToReflection.addEventListener('click', () => showScreen('reflection'));
 
     elBtnRestart.addEventListener('click', () => {
       state.current = 0;
       state.answers.fill(null);
       state.score = 0;
       elProgress.style.width = '0%';
-      showScreen('quiz');
+      elQuizCard.style.display = 'block';
+      elResultView.classList.add('hidden');
+      elQuizCard.classList.remove('exit');
       renderQuestion();
+      elQuizCard.scrollIntoView({ behavior: 'smooth' });
     });
 
   </script>
