@@ -67,12 +67,12 @@ Regresa al podcast/video para profundizar
 ## Archivos del proyecto
 
 ```
-web/index.html          — Simulador interactivo
+index.html              — Simulador interactivo
 podcast/descripcion.md  — Ficha oficial del podcast
 podcast/guion_podcast.md— Guion del episodio
 video/guion_video.md    — Guion técnico del video
 video/storyboard.md     — Guion gráfico del video
 docs/plan_campana.md    — Estrategia de difusión
 docs/reporte_critico.md — Análisis crítico del producto
-docs/mapa_del_mundo.md  — Este documento
+mapa_del_mundo.md       — Este documento
 ```

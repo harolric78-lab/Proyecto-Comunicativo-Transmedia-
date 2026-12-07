@@ -80,16 +80,16 @@
     /* ======================== QUIZ DATA ======================== */
     const questions = [
       {
-        q: "Â¿CuÃ¡nto tiempo pasas al dÃ­a en redes sociales?",
+        q: "¿Cuánto tiempo pasas al día en redes sociales?",
         options: [
           { t: "Menos de 30 minutos", p: 0 },
           { t: "Entre 30 min y 1 hora", p: 1 },
           { t: "Entre 1 y 3 horas", p: 2 },
-          { t: "MÃ¡s de 3 horas", p: 3 }
+          { t: "Más de 3 horas", p: 3 }
         ]
       },
       {
-        q: "Â¿Con quÃ© frecuencia ves vÃ­deos recomendados?",
+        q: "¿Con qué frecuencia ves vídeos recomendados?",
         options: [
           { t: "Rara vez, busco lo que quiero", p: 0 },
           { t: "Ocasionalmente", p: 1 },
@@ -98,52 +98,52 @@
         ]
       },
       {
-        q: "Â¿CuÃ¡ntas veces compras algo despuÃ©s de verlo online?",
+        q: "¿Cuántas veces compras algo después de verlo online?",
         options: [
-          { t: "Nunca, solo si lo busquÃ©", p: 0 },
+          { t: "Nunca, solo si lo busqué", p: 0 },
           { t: "Pocas veces", p: 1 },
           { t: "Varias veces", p: 2 },
           { t: "Siempre que me lo sugieren", p: 3 }
         ]
       },
       {
-        q: "Â¿Descubres mÃºsica mediante recomendaciones?",
+        q: "¿Descubres música mediante recomendaciones?",
         options: [
           { t: "No, busco mis propios artistas", p: 0 },
           { t: "A veces", p: 1 },
           { t: "Frecuentemente", p: 2 },
-          { t: "SÃ³lo escucho lo que me recomiendan", p: 3 }
+          { t: "Sólo escucho lo que me recomiendan", p: 3 }
         ]
       },
       {
-        q: "Â¿Lees noticias sugeridas por plataformas?",
+        q: "¿Lees noticias sugeridas por plataformas?",
         options: [
           { t: "Busco fuentes directamente", p: 0 },
           { t: "Ocasionalmente", p: 1 },
-          { t: "SÃ­, seguido", p: 2 },
-          { t: "Es mi Ãºnica fuente", p: 3 }
+          { t: "Sí, seguido", p: 2 },
+          { t: "Es mi única fuente", p: 3 }
         ]
       },
       {
-        q: "Â¿Te cuesta dejar de hacer scroll?",
+        q: "¿Te cuesta dejar de hacer scroll?",
         options: [
           { t: "Puedo parar cuando quiero", p: 0 },
           { t: "A veces me distraigo", p: 1 },
           { t: "Me cuesta parar", p: 2 },
-          { t: "Pierdo la nociÃ³n del tiempo", p: 3 }
+          { t: "Pierdo la noción del tiempo", p: 3 }
         ]
       },
       {
-        q: "Â¿Buscas contenido o esperas recomendaciones?",
+        q: "¿Buscas contenido o esperas recomendaciones?",
         options: [
           { t: "Siempre busco activamente", p: 0 },
           { t: "Busco y veo recomendaciones", p: 1 },
-          { t: "MÃ¡s recomendaciones que bÃºsqueda", p: 2 },
+          { t: "Más recomendaciones que búsqueda", p: 2 },
           { t: "Espero a que el feed me lo sirva", p: 3 }
         ]
       },
       {
-        q: "Â¿Sueles terminar viendo algo distinto a lo que buscabas?",
+        q: "¿Sueles terminar viendo algo distinto a lo que buscabas?",
         options: [
           { t: "Nunca", p: 0 },
           { t: "Rara vez", p: 1 },
@@ -152,7 +152,7 @@
         ]
       },
       {
-        q: "Â¿CuÃ¡nto confÃ­as en las recomendaciones automÃ¡ticas?",
+        q: "¿Cuánto confías en las recomendaciones automáticas?",
         options: [
           { t: "Nada, las ignoro", p: 0 },
           { t: "Un poco", p: 1 },
@@ -161,12 +161,12 @@
         ]
       },
       {
-        q: "Â¿CuÃ¡nto influyen las redes en tus decisiones de compra?",
+        q: "¿Cuánto influyen las redes en tus decisiones de compra?",
         options: [
           { t: "Para nada", p: 0 },
           { t: "Un poco", p: 1 },
           { t: "Bastante", p: 2 },
-          { t: "MuchÃ­simo", p: 3 }
+          { t: "Muchísimo", p: 3 }
         ]
       }
     ];
@@ -267,19 +267,19 @@
         profile = 'EXPLORADOR DIGITAL';
         title = 'Explorador Digital';
         desc = 'Mantienes un alto grado de control sobre tu experiencia digital. Buscas activamente lo que te interesa y no te dejas llevar ciegamente por lo que el algoritmo te sirve.';
-        icon = 'ðŸ§­';
+        icon = '🧭';
         tipKey = 'explorer';
       } else if (pct <= 66) {
         profile = 'USUARIO INFLUENCIADO';
         title = 'Usuario Influenciado';
-        desc = 'Los algoritmos participan activamente en tus decisiones online. Tienes momentos de autonomÃ­a, pero las recomendaciones moldean gran parte de lo que ves, escuchas y compras.';
-        icon = 'ðŸ“±';
+        desc = 'Los algoritmos participan activamente en tus decisiones online. Tienes momentos de autonomía, pero las recomendaciones moldean gran parte de lo que ves, escuchas y compras.';
+        icon = '📱';
         tipKey = 'influenced';
       } else {
         profile = 'DEPENDIENTE DEL FEED';
         title = 'Dependiente del Feed';
-        desc = 'La mayorÃ­a de tu consumo digital estÃ¡ guiado por sistemas de recomendaciÃ³n. El algoritmo decide gran parte de tu atenciÃ³n, tus compras e incluso lo que crees.';
-        icon = 'ðŸ”—';
+        desc = 'La mayoría de tu consumo digital está guiado por sistemas de recomendación. El algoritmo decide gran parte de tu atención, tus compras e incluso lo que crees.';
+        icon = '🔗';
         tipKey = 'dependent';
       }
 
@@ -296,25 +296,25 @@
 
       const tipsMap = {
         explorer: [
-          { h: "MantÃ©n la bÃºsqueda activa", p: "Sigue eligiendo quÃ© consumir en lugar de esperar a que el feed lo decida por ti." },
+          { h: "Mantén la búsqueda activa", p: "Sigue eligiendo qué consumir en lugar de esperar a que el feed lo decida por ti." },
           { h: "Diversifica tus fuentes", p: "No te limites a una sola plataforma; busca perspectivas distintas." }
         ],
         influenced: [
-          { h: "Limpia tu historial de sugerencias", p: "Borra periÃ³dicamente el historial de recomendaciones para reiniciar el algoritmo." },
-          { h: "Establece horarios de consumo", p: "Define cuÃ¡ndo y cuÃ¡nto tiempo pasas en redes para evitar el scroll infinito." },
-          { h: "Busca antes de comprar", p: "Compara opiniones externas antes de comprar algo que te apareciÃ³ como anuncio." }
+          { h: "Limpia tu historial de sugerencias", p: "Borra periódicamente el historial de recomendaciones para reiniciar el algoritmo." },
+          { h: "Establece horarios de consumo", p: "Define cuándo y cuánto tiempo pasas en redes para evitar el scroll infinito." },
+          { h: "Busca antes de comprar", p: "Compara opiniones externas antes de comprar algo que te apareció como anuncio." }
         ],
         dependent: [
-          { h: "Rastrea tu tiempo de pantalla", p: "Usa herramientas de bienestar digital para ver cuÃ¡nto tiempo pasas en cada aplicaciÃ³n." },
-          { h: "Rompe la burbuja informativa", p: "Sigue fuentes con las que no estÃ¡s de acuerdo para ampliar tu perspectiva." },
-          { h: "Desactiva notificaciones no esenciales", p: "Reduce los estÃ­mulos que te atraen de vuelta al feed constantemente." }
+          { h: "Rastrea tu tiempo de pantalla", p: "Usa herramientas de bienestar digital para ver cuánto tiempo pasas en cada aplicación." },
+          { h: "Rompe la burbuja informativa", p: "Sigue fuentes con las que no estás de acuerdo para ampliar tu perspectiva." },
+          { h: "Desactiva notificaciones no esenciales", p: "Reduce los estímulos que te atraen de vuelta al feed constantemente." }
         ]
       };
 
       const tipsGrid = document.getElementById('tips-grid');
       tipsGrid.innerHTML = tipsMap[tipKey].map(tip => `
         <div class="tip-card">
-          <div class="tip-icon">ðŸ’¡</div>
+          <div class="tip-icon">💡</div>
           <div class="tip-content">
             <h4>${tip.h}</h4>
             <p>${tip.p}</p>
