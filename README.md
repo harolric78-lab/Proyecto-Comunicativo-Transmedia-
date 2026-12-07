@@ -20,7 +20,7 @@ Las tres piezas cuentan partes distintas de la misma historia sin repetirse: el 
 
 ## Cómo usar la web
 
-Abre `web/index.html` en cualquier navegador. No necesitas instalar nada.
+Abre `index.html` en cualquier navegador. No necesitas instalar nada.
 
 ## Créditos
 
