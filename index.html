@@ -18,15 +18,12 @@
       --card-border: rgba(255, 255, 255, 0.1);
       --electric-blue: #00f3ff;
       --purple: #a855f7;
-      --magenta: #d946ef;
       --white: #ffffff;
       --off-white: #e2e8f0;
       --muted: #94a3b8;
       --radius: 20px;
-      --transition: 500ms cubic-bezier(0.23, 1, 0.32, 1);
-      --transition-fast: 250ms cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: 400ms cubic-bezier(0.23, 1, 0.32, 1);
       --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --shadow-glow: 0 0 30px rgba(0, 243, 255, 0.15), 0 0 60px rgba(168, 85, 247, 0.1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,7 +50,7 @@
       outline: none;
     }
 
-    /* ======================== PARTICLES ======================== */
+    /* ======================== PARTICLES (solo fondo, sin interferir con contenido) ======================== */
     #particles {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -65,7 +62,7 @@
     .top-bar {
       position: fixed;
       top: 0; left: 0; width: 100%;
-      z-index: 100;
+      z-index: 50;
       padding: 1rem 1.5rem;
       display: flex;
       justify-content: space-between;
@@ -105,7 +102,7 @@
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--muted);
-      transition: color var(--transition-fast);
+      transition: color 250ms ease;
     }
 
     .nav-links a:hover { color: var(--electric-blue); }
@@ -158,7 +155,6 @@
       letter-spacing: 0.14em;
       margin-bottom: 1.5rem;
       box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
-      animation: pulse-glow 3s ease-in-out infinite;
     }
 
     .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--electric-blue); box-shadow: 0 0 8px var(--electric-blue); }
@@ -170,7 +166,6 @@
       color: var(--white);
       margin-bottom: 1.25rem;
       letter-spacing: -0.03em;
-      animation: fade-up 0.8s var(--transition) both;
     }
 
     .hero h1 .gradient {
@@ -185,7 +180,6 @@
       margin-bottom: 2.5rem;
       line-height: 1.7;
       max-width: 640px;
-      animation: fade-up 0.8s var(--transition) 0.15s both;
     }
 
     .btn-primary {
@@ -200,10 +194,7 @@
       font-weight: 900;
       letter-spacing: -0.01em;
       box-shadow: 0 0 30px rgba(0, 243, 255, 0.35), 0 0 50px rgba(168, 85, 247, 0.25);
-      animation: fade-up 0.8s var(--transition) 0.3s both;
-      position: relative;
-      overflow: hidden;
-      transition: transform var(--transition-fast), filter var(--transition-fast);
+      transition: transform 250ms ease, filter 250ms ease;
     }
 
     .btn-primary:hover {
@@ -213,7 +204,7 @@
 
     .btn-primary:active { transform: translateY(0); }
 
-    /* ======================== INTRO ======================== */
+    /* ======================== INTRO / EXPERIENCIA ======================== */
     .intro {
       background: var(--bg-secondary);
       border-top: 1px solid var(--card-border);
@@ -261,15 +252,16 @@
       border-radius: var(--radius);
       padding: 2rem;
       backdrop-filter: blur(16px);
-      transition: all var(--transition-fast);
-      position: relative;
-      overflow: hidden;
+      transition: all 250ms ease;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
     }
 
     .card:hover {
       border-color: var(--electric-blue);
       transform: translateY(-5px);
-      box-shadow: var(--shadow-glow);
+      box-shadow: 0 0 30px rgba(0, 243, 255, 0.1);
     }
 
     .card-icon {
@@ -277,7 +269,6 @@
       border-radius: 12px;
       display: grid; place-items: center;
       font-size: 1.5rem;
-      margin-bottom: 1rem;
       background: rgba(0, 243, 255, 0.1);
       color: var(--electric-blue);
       box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
@@ -294,6 +285,27 @@
       color: var(--muted);
       font-size: 0.95rem;
       line-height: 1.6;
+    }
+
+    .card .tm-btn {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.35rem;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--electric-blue);
+      color: var(--electric-blue);
+      font-weight: 800;
+      font-size: 0.85rem;
+      transition: all 250ms ease;
+    }
+
+    .card .tm-btn:hover {
+      background: var(--electric-blue);
+      color: var(--bg);
+      box-shadow: 0 0 25px rgba(0, 243, 255, 0.4);
     }
 
     /* ======================== SIMULATOR ======================== */
@@ -370,10 +382,9 @@
       box-shadow: 0 25px 50px rgba(0,0,0,0.5);
       position: relative;
       overflow: hidden;
-      animation: fade-up 0.6s var(--transition) both;
     }
 
-    .quiz-card.exit { animation: slide-out 0.4s var(--transition-fast) forwards; }
+    .quiz-card.exit { animation: slide-out 0.4s var(--transition) forwards; }
 
     .quiz-question {
       font-size: 1.5rem;
@@ -401,7 +412,7 @@
       color: var(--off-white);
       font-size: 1rem;
       font-weight: 600;
-      transition: all var(--transition-fast);
+      transition: all 250ms ease;
       position: relative;
       overflow: hidden;
     }
@@ -410,7 +421,7 @@
       background: rgba(255,255,255,0.07);
       border-color: rgba(0, 243, 255, 0.35);
       transform: translateX(6px);
-      box-shadow: var(--shadow-glow);
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
     }
 
     .option.selected {
@@ -427,7 +438,7 @@
       border-radius: 50%;
       border: 2px solid var(--muted);
       flex-shrink: 0;
-      transition: all var(--transition-fast);
+      transition: all 250ms ease;
     }
 
     .option.selected .option-ring {
@@ -442,7 +453,6 @@
       justify-content: space-between;
       align-items: center;
       margin-top: 1.75rem;
-      animation: fade-up 0.5s var(--transition) 0.2s both;
     }
 
     .btn-next {
@@ -455,7 +465,7 @@
       box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
       opacity: 0.45;
       pointer-events: none;
-      transition: all var(--transition-fast);
+      transition: all 250ms ease;
     }
 
     .btn-next.ready {
@@ -511,16 +521,6 @@
       box-shadow: 0 35px 70px rgba(0,0,0,0.6);
       position: relative;
       overflow: hidden;
-      animation: fade-up 0.6s var(--transition) 0.25s both;
-    }
-
-    .profile-card::after {
-      content: '';
-      position: absolute; top: -40%; left: -40%; width: 180%; height: 180%;
-      background: conic-gradient(from 0deg, transparent, rgba(0,243,255,0.1), rgba(168,85,247,0.1), transparent);
-      animation: rotate-bg 12s linear infinite;
-      pointer-events: none;
-      opacity: 0.35;
     }
 
     .profile-icon {
@@ -601,7 +601,7 @@
       font-weight: 900;
       font-size: 1.05rem;
       box-shadow: 0 0 30px rgba(0, 243, 255, 0.35);
-      transition: all var(--transition-fast);
+      transition: all 250ms ease;
     }
 
     .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 0 35px rgba(0,243,255,0.55); }
@@ -621,13 +621,13 @@
       border: 1px solid var(--card-border);
       border-radius: 18px;
       padding: 1.5rem;
-      transition: all var(--transition-fast);
+      transition: all 250ms ease;
     }
 
     .tip-card:hover {
       border-color: var(--electric-blue);
       transform: translateY(-4px);
-      box-shadow: var(--shadow-glow);
+      box-shadow: 0 0 30px rgba(0, 243, 255, 0.1);
     }
 
     .tip-icon {
@@ -662,7 +662,7 @@
       color: var(--bg);
       font-weight: 900;
       box-shadow: 0 0 30px rgba(0, 243, 255, 0.35);
-      transition: all var(--transition-fast);
+      transition: all 250ms ease;
     }
 
     .btn-restart:hover { transform: translateY(-3px); box-shadow: 0 0 35px rgba(0,243,255,0.55); }
@@ -688,20 +688,21 @@
       border: 1px solid var(--card-border);
       border-radius: 22px;
       padding: 2rem;
-      transition: all var(--transition-fast);
+      transition: all 250ms ease;
       align-items: flex-start;
+      flex-direction: column;
+      gap: 1rem;
     }
 
     .tm-card:hover {
       border-color: var(--electric-blue);
       transform: translateY(-5px);
-      box-shadow: var(--shadow-glow);
+      box-shadow: 0 0 30px rgba(0, 243, 255, 0.1);
     }
 
     .tm-emoji {
       font-size: 3rem;
       flex-shrink: 0;
-      margin-right: 1.75rem;
     }
 
     .tm-content h3 {
@@ -719,6 +720,7 @@
     }
 
     .tm-btn {
+      margin-top: auto;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
@@ -729,7 +731,7 @@
       color: var(--electric-blue);
       font-weight: 800;
       font-size: 0.85rem;
-      transition: all var(--transition-fast);
+      transition: all 250ms ease;
     }
 
     .tm-btn:hover {
@@ -748,36 +750,19 @@
       letter-spacing: 0.02em;
     }
 
-    /* ======================== ANIMATIONS ======================== */
-    @keyframes fade-up {
-      from { opacity: 0; transform: translateY(22px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes slide-out {
-      to { opacity: 0; transform: translateX(-30px); }
-    }
-
-    @keyframes rotate-bg {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes pulse-glow {
-      0%, 100% { box-shadow: 0 0 15px rgba(0, 243, 255, 0.35); }
-      50% { box-shadow: 0 0 30px rgba(0, 243, 255, 0.75); }
-    }
+    /* ======================== UTILITIES ======================== */
+    .hidden { display: none !important; }
 
     /* Responsive */
-    @media (max-width: 640px) {
+    @media (max-width: 768px) {
       .nav-links { display: none; }
       .hero { padding: 6rem 1rem 2rem; }
       section { padding: 4rem 1rem 3rem; }
       .quiz-card { padding: 1.75rem 1.25rem; }
       .profile-card { padding: 2rem 1.5rem; }
       .tm-card { padding: 1.5rem; gap: 1rem; }
-      .tm-emoji { font-size: 2.5rem; margin-right: 1rem; }
       .cards-grid { grid-template-columns: 1fr; }
+      .transmedia-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 480px) {
@@ -789,6 +774,11 @@
     button:focus-visible {
       outline: 2px solid var(--electric-blue);
       outline-offset: 2px;
+    }
+
+    /* Animaciones */
+    @keyframes slide-out {
+      to { opacity: 0; transform: translateX(-30px); }
     }
   </style>
 </head>
@@ -817,29 +807,31 @@
       <button class="btn-primary" id="btn-start">Comenzar experiencia <span>▶</span></button>
     </section>
 
-    <!-- SECCIÓN 2: INTRODUCCIÓN VISUAL -->
+    <!-- SECCIÓN 2: INTRODUCCIÓN VISUAL + TARJETAS PODCAST/VIDEO -->
     <section id="intro" class="intro">
       <div class="container">
         <div class="section-header">
           <h2>Entendiendo el<span class="gradient">fenómeno</span></h2>
           <p>Los algoritmos de recomendación analizan tu comportamiento para decidir qué contenido ves, qué compras y qué crees.</p>
         </div>
+
         <div class="cards-grid">
           <div class="card">
-            <div class="card-icon">📊</div>
-            <h3>Qué son los algoritmos</h3>
-            <p>Sistemas automatizados que procesan grandes volúmenes de datos para predecir tus preferencias y personalizar tu experiencia digital.</p>
+            <div class="card-icon">🎙</div>
+            <h3>Podcast</h3>
+            <p>Historias y experiencias sobre la influencia de los algoritmos en la vida cotidiana.</p>
+            <a href="Podcast/¿Decides_tú_o_decide_el_algoritmo_ (1).m4a" class="tm-btn" target="_blank" rel="noopener">Escuchar podcast <span>▶</span></a>
           </div>
           <div class="card">
-            <div class="card-icon">🔍</div>
-            <h3>Datos que utilizan</h3>
-            <p>Clics, tiempo de permanencia, búsquedas, interacciones, compras y ubicación. Cada acción se convierte en datos valiosos.</p>
+            <div class="card-icon">🎬</div>
+            <h3>Video</h3>
+            <p>Explicación visual de cómo funcionan los algoritmos de recomendación.</p>
+            <a href="Video/Narradores_Invisibles.mp4" class="tm-btn" target="_blank" rel="noopener">Ver video <span>▶</span></a>
           </div>
-          <div class="card">
-            <div class="card-icon">👤</div>
-            <h3>Construcción de perfiles</h3>
-            <p>A partir de tu comportamiento, se crea un perfil digital que determina qué anuncios, noticias y contenido te muestran.</p>
-          </div>
+        </div>
+
+        <div style="margin-top: 3rem; text-align: center;">
+          <button class="btn-primary" id="btn-start-bottom">Comenzar análisis <span>▶</span></button>
         </div>
       </div>
     </section>
@@ -1128,6 +1120,7 @@
     const elQuizOptions = document.getElementById('quiz-options');
     const elBtnNext = document.getElementById('btn-next');
     const elBtnStart = document.getElementById('btn-start');
+    const elBtnStartBottom = document.getElementById('btn-start-bottom');
     const elBtnRestart = document.getElementById('btn-restart');
     const elQuizCard = document.getElementById('quiz-card');
     const elResultView = document.getElementById('result-view');
@@ -1135,10 +1128,13 @@
     elQTotal.textContent = questions.length;
 
     /* ======================== NAVIGATION ======================== */
-    elBtnStart.addEventListener('click', () => {
+    function goToSimulator() {
       document.getElementById('simulator').scrollIntoView({ behavior: 'smooth' });
       renderQuestion();
-    });
+    }
+
+    elBtnStart.addEventListener('click', goToSimulator);
+    elBtnStartBottom.addEventListener('click', goToSimulator);
 
     /* ======================== QUIZ RENDER ======================== */
     function renderQuestion() {
@@ -1231,12 +1227,6 @@
       document.getElementById('profile-desc').textContent = desc;
       document.getElementById('influence-pct').textContent = pct + '%';
       document.getElementById('influence-ring').style.setProperty('--ring-deg', (pct * 3.6) + 'deg');
-
-      const leadMap = {
-        explorer: "Mantienes una postura crítica frente a las recomendaciones automáticas. Tienes el control.",
-        influenced: "Las recomendaciones tienen un impacto considerable en tu comportamiento digital. Estás en el punto medio.",
-        dependent: "El algoritmo guía gran parte de tu consumo digital. Es momento de recuperar el control."
-      };
 
       const tipsMap = {
         explorer: [
