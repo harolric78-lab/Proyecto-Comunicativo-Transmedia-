@@ -1,8 +1,8 @@
-# ¿Qué tan controlado está tu feed?
+# ¿Decides tú o decide el algoritmo?
 
 ## 🎯 Descripción
 
-**¿Qué tan controlado está tu feed?** es un producto transmedia interactivo que invita a los usuarios a descubrir cómo los algoritmos de las redes sociales influyen en la información que consumen cada día.
+**¿Decides tú o decide el algoritmo?** es un producto transmedia interactivo que invita a los usuarios a descubrir cómo los algoritmos de las redes sociales influyen en la información que consumen cada día.
 
 A través de una experiencia web inmersiva, un podcast y un video animado, el proyecto muestra cómo nuestras interacciones digitales construyen perfiles que condicionan las recomendaciones, los contenidos y las opiniones que recibimos.
 
@@ -81,7 +81,6 @@ El video complementa la experiencia aportando una representación gráfica del f
 - HTML5
 - CSS3
 - JavaScript
-- SITE123
 - Herramientas de Inteligencia Artificial para la creación de contenidos
 
 ---

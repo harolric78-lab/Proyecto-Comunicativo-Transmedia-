@@ -16,6 +16,8 @@ El proyecto consta de tres piezas transmedia:
 - **Video:** explicación visual y didáctica sobre el funcionamiento de los algoritmos de recomendación, las burbujas informativas y el perfilado de usuarios.
 - **Web interactiva:** simulador donde el usuario responde un cuestionario de 10 preguntas y recibe un perfil digital con porcentaje de influencia algorítmica y consejos para recuperar el control.
 
+La pieza web se despliega en tres páginas que forman un ecosistema navegable: `index.html` (portada con el mapa de conexiones y el mapa de calor mundial de uso del celular con datos reales), `simulador.html` (simulador interactivo) y `mapa_del_mundo.html` (recorrido visual por el mundo narrativo). Todas se enlazan entre sí y desde el README.
+
 ## Análisis de las piezas
 
 ### Podcast
@@ -28,7 +30,11 @@ Aporta la explicación visual del fenómeno. Utiliza metáforas gráficas y leng
 
 ### Web interactiva
 
-Aporta la participación activa del usuario. El simulador permite a cada persona autodiagnosticar su relación con el algoritmo, obtener un perfil personalizado y recibir consejos prácticos. Es el punto de cierre y acción de la experiencia transmedia.
+Aporta la participación activa del usuario. El simulador permite a cada persona autodiagnosticar su relación con el algoritmo, obtener un perfil personalizado y recibir consejos prácticos. Es el punto de cierre y acción de la experiencia transmedia. A su vez, la página de conexiones aporta una visualización de datos con evidencia externa, y el mapa del mundo refuerza la coherencia del mundo narrativo compartido.
+
+### Mapa de calor (index.html)
+
+Visualización construida con D3.js y datos reales de uso del celular por país (tiempo de pantalla, uso del móvil, redes sociales y penetración de smartphone), con fuentes citadas (DataReportal/GWI, Exploding Topics/Comparitech, We Are Social). Al tocar un país se despliega un panel con barras comparadas contra el promedio mundial y gráficas de pastel. Las librerías se alojan localmente en el repositorio, sin depender de CDNs externos.
 
 ## Relación con la Ciencia de Datos
 
@@ -51,12 +57,26 @@ El proyecto es transmedia y no crossmedia porque cada pieza aporta una función 
 - Cada medio explota su lenguaje propio: audio para emocionar, video para explicar, web para interactuar.
 - Simulador web accesible sin instalación, sin backend y responsive para móvil y escritorio.
 - Diseño visual profesional con glassmorphism, partículas animadas y efectos glow.
+- Visualización de datos con fuentes reales citadas y comparación contra promedios mundiales.
+- Enlaces internos verificados: todas las rutas de navegación, audio, video y documentos apuntan a archivos existentes.
+- Librerías de visualización alojadas localmente (D3, TopoJSON), sin dependencia de CDNs externos.
 
 ## Debilidades
 
 - Ausencia de backend o almacenamiento de resultados, lo que impide análisis agregado de perfiles.
 - Dependencia de archivos multimedia locales (audio y video) para funcionar correctamente.
 - Alcance limitado a difusión orgánica sin presupuesto de pauta publicitaria.
+- El mapa de calor cubre alrededor de 50 países; el resto aparece sin datos por no estar en las fuentes consultadas.
+- Los datos del mapa corresponden a informes anuales de terceros y no se actualizan de forma automática.
+
+## Correcciones realizadas durante el pulido
+
+- Restaurados los guiones y descripciones de podcast y video (habían quedado fuera del repositorio), reparando sus enlaces y su codificación.
+- Corregido el anillo de influencia del simulador: el JavaScript buscaba un elemento inexistente y el CSS no aplicaba la variable de rotación; el resultado ahora anima el porcentaje correctamente.
+- Sustituida la tabla estática de vínculos por un mapa de calor mundial interactivo con datos reales y fuentes citadas.
+- Añadida navegación común (Inicio, Podcast, Video, Simulador, Mapa del mundo) y footer compartidos en las tres páginas.
+- Unificados títulos por pieza: podcast y proyecto "¿Decides tú o decide el algoritmo?", video "Narradores Invisibles", web "¿Qué tan controlado está tu feed?".
+- Unificado el título del proyecto en el README ("¿Decides tú o decide el algoritmo?") y eliminada la mención a SITE123, tecnológica ajena al desarrollo actual.
 
 ## Mejoras futuras
 

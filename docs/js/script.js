@@ -292,7 +292,10 @@
       document.getElementById('profile-title').textContent = title;
       document.getElementById('profile-desc').textContent = desc;
       document.getElementById('influence-pct').textContent = pct + '%';
-      document.getElementById('influence-ring').style.setProperty('--ring-deg', (pct * 3.6) + 'deg');
+      var elRingFill = document.querySelector('.influence-fill');
+      if (elRingFill) {
+        elRingFill.style.setProperty('--ring-deg', (pct * 3.6) + 'deg');
+      }
 
       const tipsMap = {
         explorer: [
@@ -321,6 +324,36 @@
           </div>
         </div>
       `).join('');
+
+      const ctaMap = {
+        explorer: {
+          msg: 'Ahora descubre cómo funcionan los algoritmos.',
+          btns: [{ h: 'video/Narradores_Invisibles.mp4', t: 'Ver video' }]
+        },
+        influenced: {
+          msg: 'Escucha historias reales y compara tu experiencia.',
+          btns: [{ h: 'podcast/decides_tu_o_decide_el_algoritmo.m4a', t: 'Escuchar podcast' }]
+        },
+        dependent: {
+          msg: 'Tus resultados se parecen a varios de los casos del proyecto.',
+          btns: [
+            { h: 'podcast/decides_tu_o_decide_el_algoritmo.m4a', t: 'Escuchar podcast' },
+            { h: 'video/Narradores_Invisibles.mp4', t: 'Ver video' }
+          ]
+        }
+      };
+      const elCta = document.getElementById('tm-cta');
+      if (elCta && ctaMap[tipKey]) {
+        const cta = ctaMap[tipKey];
+        elCta.innerHTML = `
+          <div class="tm-cta-card">
+            <p class="tm-cta-msg">${cta.msg}</p>
+            <div class="tm-cta-btns">
+              ${cta.btns.map(b => `<a class="tm-cta-btn" href="${b.h}" target="_blank" rel="noopener">${b.t} ▶</a>`).join('')}
+            </div>
+          </div>
+        `;
+      }
 
       elResultView.scrollIntoView({ behavior: 'smooth' });
     }

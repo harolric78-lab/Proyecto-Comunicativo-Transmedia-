@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>¿Qué tan controlado está tu feed? | Proyecto Transmedia</title>
+  <meta name="description" content="Simulador interactivo: responde 10 preguntas y descubre qué tan controlado está tu feed. Pieza web del proyecto ¿Decides tú o decide el algoritmo?"/>
+  <meta name="theme-color" content="#050508"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="docs/css/styles.css" />
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+
+  <div class="app">
+    <nav class="site-nav">
+      <div class="site-nav-inner">
+        <a class="site-brand" href="index.html">
+          <span class="site-brand-mark">A</span>
+          <span class="site-brand-text">¿Decides tú o decide el <b>algoritmo?</b></span>
+        </a>
+        <div class="site-nav-links">
+          <a href="index.html">Inicio</a>
+          <a href="podcast/decides_tu_o_decide_el_algoritmo.m4a">Podcast</a>
+          <a href="video/Narradores_Invisibles.mp4">Video</a>
+          <a href="simulador.html">Simulador</a>
+          <a href="mapa_del_mundo.html">Mapa del mundo</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- SECCIÓN 1: HERO -->
+    <section id="hero" class="hero">
+      <div class="hero-kicker"><div class="dot"></div>Experiencia interactiva</div>
+      <h1>¿Qué tan controlado está <span class="gradient">tu feed?</span></h1>
+      <p>Descubre cuánto influyen los algoritmos en tus decisiones digitales.</p>
+      <button class="btn-primary" id="btn-start">Comenzar experiencia <span>▶</span></button>
+    </section>
+
+    <!-- SECCIÓN 2: INTRODUCCIÓN VISUAL + TARJETAS PODCAST/VIDEO -->
+    <section id="intro" class="intro">
+      <div class="container">
+        <div class="section-header">
+          <h2>Entendiendo el <span class="gradient">fenómeno</span></h2>
+          <p>Los algoritmos de recomendación analizan tu comportamiento para decidir qué contenido ves, qué compras y qué crees.</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon">🎙</div>
+            <h3>Podcast</h3>
+            <p>Historias y experiencias sobre la influencia de los algoritmos en la vida cotidiana.</p>
+            <a href="podcast/decides_tu_o_decide_el_algoritmo.m4a" class="tm-btn" target="_blank" rel="noopener">Escuchar podcast <span>▶</span></a>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎬</div>
+            <h3>Video</h3>
+            <p>Explicación visual de cómo funcionan los algoritmos de recomendación.</p>
+            <a href="video/Narradores_Invisibles.mp4" class="tm-btn" target="_blank" rel="noopener">Ver video <span>▶</span></a>
+          </div>
+        </div>
+
+        <div style="margin-top: 3rem; text-align: center;">
+          <button class="btn-primary" id="btn-start-bottom">Comenzar análisis <span>▶</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: SIMULADOR -->
+    <section id="simulator" class="simulator">
+      <div class="container">
+        <div class="sim-header">
+          <h2>Simulador <span class="gradient">interactivo</span></h2>
+          <p>Responde 10 preguntas sobre tus hábitos digitales y descubre tu perfil de influencia algorítmica.</p>
+        </div>
+        <div class="quiz-wrap">
+          <div class="quiz-header">
+            <span class="question-num" id="quiz-num">Pregunta <span id="q-current">1</span> de <span id="q-total">10</span></span>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+          <div class="quiz-card" id="quiz-card">
+            <h2 class="quiz-question" id="quiz-question">¿Cuánto tiempo pasas al día en redes sociales?</h2>
+            <div class="options" id="quiz-options"></div>
+          </div>
+
+          <div class="quiz-footer">
+            <button class="btn-next" id="btn-next" disabled>Siguiente <span>▶</span></button>
+          </div>
+        </div>
+
+        <!-- Resultado (oculto por defecto) -->
+        <div class="result hidden" id="result-view">
+          <h2>Tu perfil digital<span class="gradient">: <span id="profile-name"></span></span></h2>
+          <div class="subtitle" id="profile-subtitle"></div>
+          <div class="profile-card">
+            <div class="profile-icon" id="profile-icon">🧭</div>
+            <div class="profile-name"><span id="profile-title"></span></div>
+            <div class="profile-desc" id="profile-desc"></div>
+            <div class="influence-wrap">
+              <div class="influence-ring">
+                <div class="influence-fill" style="--ring-deg: 0deg;"></div>
+              </div>
+              <div class="infill-text">
+                <span class="infill-number" id="influence-pct">0%</span>
+                <span class="infill-label">Influencia del algoritmo</span>
+              </div>
+            </div>
+          </div>
+          <div class="tips-grid" id="tips-grid"></div>
+          <div id="tm-cta"></div>
+          <button class="btn-restart" id="btn-restart">Volver a empezar <span>↻</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: TRANSMEDIA -->
+    <section id="transmedia" class="transmedia">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 2.5rem;">
+          <h2>Continúa la <span class="gradient">experiencia</span></h2>
+          <p>Expande el proyecto en otros formatos y documentos oficiales.</p>
+        </div>
+        <div class="transmedia-grid">
+          <article class="tm-card">
+            <div class="tm-emoji">🎙</div>
+            <div class="tm-content">
+              <h3>Podcast</h3>
+              <p>Historias y experiencias reales sobre la influencia de los algoritmos en la vida cotidiana.</p>
+              <a href="podcast/decides_tu_o_decide_el_algoritmo.m4a" class="tm-btn" target="_blank" rel="noopener">Escuchar podcast <span>▶</span></a>
+            </div>
+          </article>
+          <article class="tm-card">
+            <div class="tm-emoji">🎬</div>
+            <div class="tm-content">
+              <h3>Narradores Invisibles</h3>
+              <p>Explicación visual de cómo funcionan los algoritmos de recomendación y las burbujas informativas.</p>
+              <a href="video/Narradores_Invisibles.mp4" class="tm-btn" target="_blank" rel="noopener">Ver video <span>▶</span></a>
+            </div>
+          </article>
+          <article class="tm-card">
+            <div class="tm-emoji">📄</div>
+            <div class="tm-content">
+              <h3>Plan de campaña</h3>
+              <p>Estrategia de difusión y lanzamiento del proyecto transmedia universitario.</p>
+              <a href="docs/plan_campana.pdf" class="tm-btn" target="_blank" rel="noopener">Leer documento <span>▶</span></a>
+            </div>
+          </article>
+          <article class="tm-card">
+            <div class="tm-emoji">📋</div>
+            <div class="tm-content">
+              <h3>Reporte crítico</h3>
+              <p>Análisis, fortalezas, debilidades y aprendizajes del desarrollo del proyecto.</p>
+              <a href="docs/reporte_critico.pdf" class="tm-btn" target="_blank" rel="noopener">Leer reporte <span>▶</span></a>
+            </div>
+          </article>
+          <article class="tm-card">
+            <div class="tm-emoji">🔗</div>
+            <div class="tm-content">
+              <h3>Mapa de conexiones</h3>
+              <p>Mapa de calor mundial de uso del celular y conexión entre las piezas del proyecto.</p>
+              <a href="index.html#vinculos" class="tm-btn">Ver mapa de calor <span>▶</span></a>
+            </div>
+          </article>
+          <article class="tm-card">
+            <div class="tm-emoji">🌍</div>
+            <div class="tm-content">
+              <h3>Mapa del mundo</h3>
+              <p>Recorrido visual por el mundo narrativo compartido por las tres piezas.</p>
+              <a href="mapa_del_mundo.html" class="tm-btn" target="_blank" rel="noopener">Explorar mapa <span>▶</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>¿Decides tú o decide el algoritmo? · Proyecto Transmedia Universitario</span>
+        <nav class="site-footer-links">
+          <a href="index.html">Inicio</a>
+          <a href="simulador.html">Simulador</a>
+          <a href="podcast/decides_tu_o_decide_el_algoritmo.m4a">Podcast</a>
+          <a href="video/Narradores_Invisibles.mp4">Video</a>
+          <a href="mapa_del_mundo.html">Mapa del mundo</a>
+          <a href="docs/plan_campana.pdf">Plan de campaña</a>
+          <a href="docs/reporte_critico.pdf">Reporte crítico</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <script src="docs/js/script.js"></script>
+</body>
+</html>

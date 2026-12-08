@@ -12,7 +12,7 @@ Generar conciencia crítica sobre la influencia de los sistemas de recomendació
 
 - Difundir el simulador web "¿Qué tan controlado está tu feed?" como herramienta de autodiagnóstico digital.
 - Llevar el podcast "¿Decides tú o decide el algoritmo?" a plataformas de audio para compartir testimonios humanos.
-- Publicar el video "¿Cómo decide Internet lo que ves?" en canales de video para explicar visualmente el mecanismo algorítmico.
+- Publicar el video "Narradores Invisibles" en canales de video para explicar visualmente el mecanismo algorítmico.
 - Alcanzar un público joven universitario interesado en alfabetización digital.
 
 ## Público objetivo
@@ -36,15 +36,17 @@ Cada pieza cumple una función distinta e irreemplazable:
 | Podcast | Humaniza el fenómeno mediante testimonios reales y experiencias vividas en audio. |
 | Video | Explica visualmente cómo funcionan los algoritmos de recomendación y las burbujas informativas. |
 | Simulador interactivo | Permite al usuario experimentar el fenómeno mediante un autodiagnóstico personalizado. |
+| Mapa de calor (portada) | Aporta evidencia con datos reales de uso del celular por país y fuentes citadas. |
+| Mapa del mundo | Refuerza el mundo narrativo compartido y la coherencia visual entre piezas. |
 
-Las tres piezas se enlazan entre sí sin repetir contenido, dirigiendo al usuario de un formato a otro para completar la experiencia.
+Las piezas se enlazan entre sí sin repetir contenido, dirigiendo al usuario de un formato a otro para completar la experiencia.
 
 ## Canales de difusión
 
 - **YouTube:** publicacion del video completo y clips cortos.
 - **Spotify y plataformas de audio:** distribución del episodio del podcast.
 - **Instagram y TikTok:** difusión de fragmentos, reels y carruseles educativos que dirijan al simulador web.
-- **Sitio web:** alojamiento del simulador interactivo y punto central del proyecto.
+- **Sitio web:** alojamiento del simulador interactivo, el mapa de calor y el mapa del mundo como puntos centrales del proyecto.
 
 ## Cronograma de 4 semanas
 
@@ -53,7 +55,7 @@ Las tres piezas se enlazan entre sí sin repetir contenido, dirigiendo al usuari
 | 1 | Lanzamiento teaser con la pregunta gancho "¿Decides tú o decide el algoritmo?" en redes sociales | Todas |
 | 2 | Publicación del simulador web y del video explicativo | Web y video |
 | 3 | Lanzamiento del podcast y fragmentos en plataformas de audio | Podcast |
-| 4 | Cierre de campaña con resultados y reflexión colectiva | Todas |
+| 4 | Publicación del mapa de calor con datos reales y cierre de campaña con resultados y reflexión colectiva | Portada y todas |
 
 ## Indicadores y métricas
 

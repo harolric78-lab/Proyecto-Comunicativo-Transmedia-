@@ -56,9 +56,9 @@ Regresa al podcast/video para profundizar
 ## Elementos de marca compartidos
 
 - Título matriz: "¿Decides tú o decide el algoritmo?"
-- Subtítulos por pieza:
+- Títulos por pieza:
   - Podcast: ¿Decides tú o decide el algoritmo?
-  - Video: ¿Cómo decide Internet lo que ves?
+  - Video: Narradores Invisibles
   - Web: ¿Qué tan controlado está tu feed?
 - Colores: negro, azul eléctrico, morado, blanco
 - Tipografía: Inter / sans-serif moderna
@@ -67,7 +67,9 @@ Regresa al podcast/video para profundizar
 ## Archivos del proyecto
 
 ```
-index.html              — Simulador interactivo
+index.html              — Portada: mapa de conexiones y mapa de calor
+simulador.html          — Simulador interactivo (pieza web)
+mapa_del_mundo.html     — Mapa del mundo en HTML
 podcast/descripcion.md  — Ficha oficial del podcast
 podcast/guion_podcast.md— Guion del episodio
 video/guion_video.md    — Guion técnico del video
